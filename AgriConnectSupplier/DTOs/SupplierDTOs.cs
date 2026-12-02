@@ -3,7 +3,6 @@ using System.ComponentModel.DataAnnotations;
 
 namespace AgriConnectSupplier.DTOs
 {
-    // Supplier CRUD DTOs
 
     public class CreateSupplierDto
     {
@@ -18,7 +17,6 @@ namespace AgriConnectSupplier.DTOs
         public string Address { get; set; } = "";
     }
 
-    // Used for supplier registration with a password
     public class RegisterSupplierDto : CreateSupplierDto
     {
         [Required]
@@ -26,8 +24,7 @@ namespace AgriConnectSupplier.DTOs
         public string Password { get; set; } = "";
     }
 
-    // Used for supplier login
-public class LoginSupplierDto
+    public class LoginSupplierDto
 {
     [Required]
     [EmailAddress]
@@ -46,8 +43,6 @@ public class LoginSupplierDto
         public int SupplierId { get; set; }
         public DateTime RegisteredAt { get; set; }
     }
-
-    // Supply Product DTOs
 
     public class CreateSupplyProductDto
     {
@@ -97,7 +92,6 @@ public class LoginSupplierDto
         public int SupplyProductId { get; set; }
     }
 
-    // Supplier Quotation DTOs
 
     public class CreateSupplierQuotationDto
     {
@@ -136,8 +130,6 @@ public class LoginSupplierDto
         public string Status { get; set; } = "";
         public DateTime CreatedAt { get; set; }
     }
-
-    // Supplier Order DTOs
 
     public class CreateSupplierOrderDto
     {
