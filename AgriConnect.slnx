@@ -1,9 +1,0 @@
-<Solution>
-  <Folder Name="/AgriConnectSupplier/">
-    <Project Path="AgriConnectSupplier/SupplierPasswordReset/SupplierPasswordReset.csproj" />
-  </Folder>
-  <Project Path="AgriConnectAdmin/AgriConnectAdmin.csproj" />
-  <Project Path="AgriConnectFarmer/AgriConnectFarmer.csproj" />
-  <Project Path="AgriConnectOfficer/AgriConnectOfficer.csproj" />
-  <Project Path="AgriConnectSupplier/AgriConnectSupplier.csproj" />
-</Solution>
