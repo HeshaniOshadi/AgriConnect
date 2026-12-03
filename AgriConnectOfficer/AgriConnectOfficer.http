@@ -1,0 +1,6 @@
+@AgriConnectOfficer_HostAddress = http://localhost:5186
+
+GET {{AgriConnectOfficer_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###

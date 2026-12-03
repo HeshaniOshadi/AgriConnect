@@ -1,0 +1,1849 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Supplier Dashboard | AgriConnect</title>
+<link rel="stylesheet" href="../css/style.css">
+
+<style>
+:root {
+    --forest: #245c36;
+    --green: #43854c;
+    --sage: #e8f5e9;
+    --cream: #f7faf5;
+}
+
+body {
+    background: var(--cream);
+    font-family: "Segoe UI", Arial, sans-serif;
+}
+
+.dashboard-section {
+    display: none;
+}
+
+.dashboard-section.active {
+    display: block;
+    animation: fadeUp .3s ease;
+}
+
+@keyframes fadeUp {
+    from {
+        opacity: .5;
+        transform: translateY(8px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.dashboard-section h2 {
+    color: var(--forest);
+}
+
+/* SUPPLIER HERO BANNER */
+
+.supplier-hero {
+    min-height: 290px;
+    border-radius: 22px;
+    margin-bottom: 30px;
+    padding: 38px;
+    display: flex;
+    align-items: center;
+    background:
+        linear-gradient(
+            90deg,
+            rgba(13,49,28,.92),
+            rgba(13,49,28,.25)
+        ),
+        url("../images/fertilizer.jpg") center/cover;
+    box-shadow: 0 8px 24px rgba(28,75,39,.13);
+}
+
+.supplier-hero-content {
+    max-width: 590px;
+    color: white;
+}
+
+.hero-tag {
+    display: inline-block;
+    color: #dcf5d1;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 1.5px;
+    margin-bottom: 16px;
+}
+
+.supplier-hero h2 {
+    font-size: clamp(26px,3vw,38px);
+    color: white !important;
+    line-height: 1.2;
+    margin: 0 0 12px;
+}
+
+.supplier-hero p {
+    color: #f0f7ed;
+    line-height: 1.7;
+    margin-bottom: 22px;
+}
+
+.hero-button {
+    background: #f2f8e9;
+    color: #215b32;
+    border: none;
+    border-radius: 10px;
+    padding: 13px 22px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: .25s;
+}
+
+.hero-button:hover {
+    background: white;
+    transform: translateY(-2px);
+}
+
+/* SECTION HEADINGS */
+
+.home-section-heading {
+    margin: 28px 0 18px;
+}
+
+.section-eyebrow {
+    color: #6a9871;
+    font-size: 11px;
+    letter-spacing: 1.5px;
+    font-weight: 800;
+}
+
+.home-section-heading h2 {
+    margin: 7px 0;
+    font-size: 24px;
+    color: #244e31;
+}
+
+.home-section-heading p {
+    color: #819087;
+    font-size: 14px;
+}
+
+/* STATISTICS */
+
+.supplier-stats-grid {
+    display: grid;
+    grid-template-columns: repeat(4,minmax(0,1fr));
+    gap: 16px;
+}
+
+.supplier-stat-card {
+    background: white;
+    border: 1px solid #e3ede2;
+    border-radius: 17px;
+    padding: 21px 16px;
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    box-shadow: 0 4px 16px rgba(28,75,39,.04);
+    transition: .25s;
+}
+
+.supplier-stat-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 9px 22px rgba(28,75,39,.09);
+}
+
+.supplier-stat-icon {
+    background: #edf7e9;
+    border-radius: 14px;
+    padding: 13px;
+    font-size: 25px;
+    flex-shrink: 0;
+}
+
+.supplier-stat-info {
+    min-width: 0;
+}
+
+.supplier-stat-info span {
+    display: block;
+    font-size: 12px;
+    color: #6c7e70;
+    margin-bottom: 5px;
+}
+
+.supplier-stat-info strong {
+    display: block;
+    font-size: 29px;
+    color: #245c36;
+}
+
+.supplier-stat-info small {
+    font-size: 11px;
+    color: #93a096;
+}
+
+/* QUICK ACTIONS WITHOUT IMAGES */
+
+.supplier-action-grid {
+    display: grid;
+    grid-template-columns: repeat(4,minmax(0,1fr));
+    gap: 18px;
+}
+
+.supplier-action-card {
+    background: white;
+    border: 1px solid #e4eee3;
+    border-radius: 18px;
+    min-height: 190px;
+    padding: 24px;
+    text-align: left;
+    cursor: pointer;
+    font-family: inherit;
+    box-shadow: 0 4px 16px rgba(30,65,36,.05);
+    transition: .3s;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+}
+
+.supplier-action-card:hover {
+    background: #f4faf2;
+    border-color: #a8d5a2;
+    transform: translateY(-5px);
+    box-shadow: 0 12px 25px rgba(30,65,36,.13);
+}
+
+.supplier-action-icon {
+    width: 55px;
+    height: 55px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #e8f5e9;
+    border-radius: 15px;
+    font-size: 28px;
+    margin-bottom: 20px;
+}
+
+.supplier-action-card strong {
+    font-size: 17px;
+    color: #245c36;
+}
+
+.supplier-action-card small {
+    display: block;
+    color: #809087;
+    font-size: 13px;
+    margin: 10px 0 22px;
+    line-height: 1.5;
+}
+
+.supplier-action-card b {
+    color: #43854c;
+    font-size: 13px;
+    margin-top: auto;
+}
+
+/* BOTTOM BANNER */
+
+.supplier-bottom-banner {
+    background: linear-gradient(110deg,#eaf5e6,#f5f9ef);
+    border: 1px solid #dcebd6;
+    border-radius: 19px;
+    padding: 27px 30px;
+    margin-top: 30px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+}
+
+.supplier-bottom-banner span {
+    color: #648c64;
+    font-size: 11px;
+    letter-spacing: 1px;
+    font-weight: 800;
+}
+
+.supplier-bottom-banner h3 {
+    margin: 9px 0;
+    color: #285735;
+    font-size: 19px;
+}
+
+.supplier-bottom-banner p {
+    color: #78917c;
+    font-size: 13px;
+}
+
+.supplier-profile-button {
+    border: none;
+    background: #2c6a3c;
+    color: white;
+    padding: 13px 20px;
+    border-radius: 10px;
+    cursor: pointer;
+    white-space: nowrap;
+    font-weight: 700;
+}
+
+/* OTHER SECTIONS */
+
+.section-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin-bottom: 20px;
+}
+
+.section-description {
+    color: #7b8d7d;
+    margin-bottom: 17px;
+}
+
+.form-panel {
+    max-width: 700px;
+}
+
+.form-actions {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-top: 18px;
+}
+
+.table-actions {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+.table-actions button {
+    border: none;
+    border-radius: 8px;
+    padding: 8px 12px;
+    cursor: pointer;
+}
+
+.edit-btn {
+    background: #e3f2fd;
+    color: #1565c0;
+}
+
+.delete-btn {
+    background: #ffebee;
+    color: #c62828;
+}
+
+.empty-state {
+    text-align: center;
+    padding: 24px;
+    color: #607d6b;
+}
+
+.profile-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit,minmax(220px,1fr));
+    gap: 16px;
+}
+
+.profile-detail {
+    background: #f4faf4;
+    border: 1px solid #d9eadd;
+    padding: 16px;
+    border-radius: 10px;
+}
+
+.profile-detail small {
+    display: block;
+    color: #607568;
+    margin-bottom: 6px;
+}
+
+.profile-detail strong {
+    overflow-wrap: anywhere;
+}
+
+.feedback-error {
+    color: #b71c1c;
+    margin: 12px 0;
+}
+
+.feedback-success {
+    color: #1b5e20;
+    margin: 12px 0;
+}
+
+.feedback-info {
+    color: #546e7a;
+    margin: 12px 0;
+}
+
+.feedback-info:empty,
+.feedback-error:empty,
+.feedback-success:empty {
+    display: none;
+}
+
+.demo-note {
+    background: #fff8e1;
+    color: #795548;
+    padding: 15px;
+    border-radius: 10px;
+    margin-bottom: 20px;
+}
+
+button:disabled {
+    opacity: .6;
+    cursor: not-allowed;
+}
+
+/* RESPONSIVE */
+
+@media (max-width:1200px) {
+    .supplier-stats-grid,
+    .supplier-action-grid {
+        grid-template-columns: repeat(2,minmax(0,1fr));
+    }
+}
+
+@media (max-width:600px) {
+    .supplier-hero {
+        min-height: 240px;
+        padding: 24px;
+    }
+
+    .supplier-stats-grid,
+    .supplier-action-grid {
+        gap: 10px;
+    }
+
+    .supplier-stat-card {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .supplier-action-card {
+        padding: 15px;
+    }
+
+    .supplier-bottom-banner {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+}
+
+@media (max-width:380px) {
+    .supplier-stats-grid,
+    .supplier-action-grid {
+        grid-template-columns: 1fr;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="dashboard-layout">
+
+<!-- SIDEBAR -->
+<aside class="sidebar">
+    <div class="sidebar-logo">🌱 AgriConnect</div>
+
+    <nav class="sidebar-menu">
+        <a href="#overview" data-section="overview" class="active">
+            🏠 Dashboard
+        </a>
+        <a href="#products" data-section="products">
+            📦 My Products
+        </a>
+        <a href="#add-product" data-section="add-product">
+            ➕ Add Product
+        </a>
+        <a href="#requests" data-section="requests">
+            📋 Supply Requests
+        </a>
+        <a href="#quotations" data-section="quotations">
+            💰 Quotations
+        </a>
+        <a href="#orders" data-section="orders">
+            🚚 Supplier Orders
+        </a>
+        <a href="#profile" data-section="profile">
+            👤 My Profile
+        </a>
+        <a href="../login.html">
+            🚪 Back to Login
+        </a>
+    </nav>
+</aside>
+
+<main class="dashboard-main">
+
+<div class="dashboard-header">
+    <div>
+        <h1>Supplier Dashboard</h1>
+        <p>Manage products, requests, quotations and orders</p>
+    </div>
+
+    <a href="../index.html" class="btn btn-secondary">
+        Home
+    </a>
+</div>
+
+<!-- OVERVIEW -->
+<section id="overview" class="dashboard-section active">
+
+    <div class="supplier-hero">
+        <div class="supplier-hero-content">
+            <span class="hero-tag">
+                🌱 AGRICONNECT SUPPLIER PORTAL
+            </span>
+
+            <h2 id="welcomeSupplier">
+                Welcome, Supplier! 🌿
+            </h2>
+
+            <p>
+                Supply smarter, connect with farmers,
+                and grow your agricultural business
+                with AgriConnect.
+            </p>
+
+            <button type="button"
+                    class="hero-button"
+                    data-open="add-product">
+                + Add New Product
+            </button>
+        </div>
+    </div>
+
+    <div class="home-section-heading">
+        <span class="section-eyebrow">
+            YOUR BUSINESS AT A GLANCE
+        </span>
+        <h2>Supply Overview 🌿</h2>
+        <p>Here's what's happening with your agricultural supplies.</p>
+    </div>
+
+    <div class="supplier-stats-grid">
+
+        <div class="supplier-stat-card">
+            <div class="supplier-stat-icon">📦</div>
+            <div class="supplier-stat-info">
+                <span>Total Products</span>
+                <strong id="totalProducts">0</strong>
+                <small>My agricultural supplies</small>
+            </div>
+        </div>
+
+        <div class="supplier-stat-card">
+            <div class="supplier-stat-icon">📋</div>
+            <div class="supplier-stat-info">
+                <span>Supply Requests</span>
+                <strong id="totalRequests">0</strong>
+                <small>Requests from farmers</small>
+            </div>
+        </div>
+
+        <div class="supplier-stat-card">
+            <div class="supplier-stat-icon">💰</div>
+            <div class="supplier-stat-info">
+                <span>Quotations</span>
+                <strong id="totalQuotations">0</strong>
+                <small>My supplier quotations</small>
+            </div>
+        </div>
+
+        <div class="supplier-stat-card">
+            <div class="supplier-stat-icon">🚚</div>
+            <div class="supplier-stat-info">
+                <span>Supplier Orders</span>
+                <strong id="totalOrders">0</strong>
+                <small>Not yet connected</small>
+            </div>
+        </div>
+
+    </div>
+
+    <div class="home-section-heading">
+        <span class="section-eyebrow">
+            MANAGE YOUR SUPPLIES
+        </span>
+        <h2>Quick Actions ✨</h2>
+        <p>Everything you need, just one click away.</p>
+    </div>
+
+    <div class="supplier-action-grid">
+
+        <button type="button"
+                class="supplier-action-card"
+                data-open="add-product">
+            <div class="supplier-action-icon">🌱</div>
+            <strong>Add Product</strong>
+            <small>Add agricultural supplies to your catalogue</small>
+            <b>Get Started →</b>
+        </button>
+
+        <button type="button"
+                class="supplier-action-card"
+                data-open="products">
+            <div class="supplier-action-icon">📦</div>
+            <strong>My Products</strong>
+            <small>View and manage your supply products</small>
+            <b>Explore →</b>
+        </button>
+
+        <button type="button"
+                class="supplier-action-card"
+                data-open="requests">
+            <div class="supplier-action-icon">📋</div>
+            <strong>Supply Requests</strong>
+            <small>Review farmers' agricultural supply needs</small>
+            <b>View Requests →</b>
+        </button>
+
+        <button type="button"
+                class="supplier-action-card"
+                data-open="orders">
+            <div class="supplier-action-icon">🚚</div>
+            <strong>Supplier Orders</strong>
+            <small>View supplier orders and deliveries</small>
+            <b>View Orders →</b>
+        </button>
+
+    </div>
+
+    <div class="supplier-bottom-banner">
+        <div>
+            <span>🌿 GROW WITH AGRICONNECT</span>
+            <h3>Connecting farmers with better agricultural supplies.</h3>
+            <p>Your supply business, made simpler.</p>
+        </div>
+
+        <button type="button"
+                class="supplier-profile-button"
+                data-open="profile">
+            My Profile →
+        </button>
+    </div>
+
+</section>
+
+<!-- MY PRODUCTS -->
+<section id="products" class="dashboard-section">
+
+    <div class="section-top">
+        <h2>My Supply Products</h2>
+
+        <button type="button"
+                class="btn btn-primary"
+                data-open="add-product">
+            + Add Product
+        </button>
+    </div>
+
+    <div class="card">
+        <p id="productsMessage"
+           role="status"
+           aria-live="polite"></p>
+
+        <div class="table-container">
+            <table class="data-table">
+                <thead>
+                    <tr>
+                        <th>Product ID</th>
+                        <th>Product Name</th>
+                        <th>Category</th>
+                        <th>Price (LKR)</th>
+                        <th>Stock</th>
+                        <th>Unit</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+
+                <tbody id="productsTableBody">
+                    <tr>
+                        <td colspan="7">
+                            Loading products...
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+</section>
+
+<!-- ADD PRODUCT -->
+<section id="add-product" class="dashboard-section">
+
+    <h2 id="productFormTitle">
+        Add New Supply Product
+    </h2>
+
+    <div class="card form-panel">
+        <form id="productForm">
+
+            <input type="hidden" id="editProductId">
+
+            <div class="form-group">
+                <label for="productName">
+                    Product Name
+                </label>
+
+                <input id="productName"
+                       type="text"
+                       class="form-control"
+                       placeholder="e.g. Organic Fertilizer"
+                       maxlength="100"
+                       required>
+            </div>
+
+            <div class="form-group">
+                <label for="productCategory">
+                    Product Category
+                </label>
+
+                <select id="productCategory"
+                        class="form-control"
+                        required>
+                    <option value="">Select Category</option>
+                    <option value="Fertilizer">Fertilizer</option>
+                    <option value="Seeds">Seeds</option>
+                    <option value="Equipment">Equipment</option>
+                    <option value="Pesticides">Pesticides</option>
+                    <option value="Other">Other</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="productPrice">
+                    Unit Price (LKR)
+                </label>
+
+                <input id="productPrice"
+                       type="number"
+                       min="0.01"
+                       step="0.01"
+                       class="form-control"
+                       required>
+            </div>
+
+            <div class="form-group">
+                <label for="productStock">
+                    Available Quantity
+                </label>
+
+                <input id="productStock"
+                       type="number"
+                       min="0"
+                       step="1"
+                       class="form-control"
+                       required>
+            </div>
+
+            <div class="form-group">
+                <label for="productUnit">
+                    Unit
+                </label>
+
+                <select id="productUnit"
+                        class="form-control"
+                        required>
+                    <option value="kg">Kilogram (kg)</option>
+                    <option value="g">Gram (g)</option>
+                    <option value="litre">Litre</option>
+                    <option value="packet">Packet</option>
+                    <option value="piece">Piece</option>
+                    <option value="bag">Bag</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="productAvailable">
+                    Availability
+                </label>
+
+                <select id="productAvailable"
+                        class="form-control">
+                    <option value="true">Available</option>
+                    <option value="false">Unavailable</option>
+                </select>
+            </div>
+
+            <p id="productMessage"
+               role="status"
+               aria-live="polite"></p>
+
+            <div class="form-actions">
+                <button id="saveProductBtn"
+                        type="submit"
+                        class="btn btn-primary">
+                    Save Product
+                </button>
+
+                <button id="cancelProduct"
+                        type="button"
+                        class="btn btn-secondary">
+                    Cancel
+                </button>
+            </div>
+
+        </form>
+    </div>
+
+</section>
+
+<!-- SUPPLY REQUESTS -->
+<section id="requests" class="dashboard-section">
+
+    <div class="section-top">
+        <h2>Farmer Supply Requests</h2>
+
+        <button type="button"
+                id="refreshRequestsBtn"
+                class="btn btn-secondary">
+            Refresh
+        </button>
+    </div>
+
+    <p class="section-description">
+        View supply requests submitted by farmers
+        through the Farmer API.
+    </p>
+
+    <div class="card">
+        <p id="requestsMessage"
+           role="status"
+           aria-live="polite"></p>
+
+        <div class="table-container">
+            <table class="data-table">
+                <thead>
+                    <tr>
+                        <th>Request ID</th>
+                        <th>Farmer ID</th>
+                        <th>Supply Name</th>
+                        <th>Quantity</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+
+                <tbody id="requestsTableBody">
+                    <tr>
+                        <td colspan="5">
+                            Loading supply requests...
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+</section>
+
+<!-- QUOTATIONS -->
+<section id="quotations" class="dashboard-section">
+    <div class="section-top">
+        <h2>Supplier Quotations</h2>
+        <button type="button" id="refreshQuotationsBtn" class="btn btn-secondary">Refresh</button>
+    </div>
+    <p class="section-description">Create and manage quotations for farmer supply requests.</p>
+    <div class="card form-panel" style="margin-bottom:22px">
+        <h3 id="quotationFormTitle">Create Quotation</h3>
+        <form id="quotationForm">
+            <input type="hidden" id="editQuotationId">
+            <div class="form-group">
+                <label for="quotationSupplierId">Supplier ID</label>
+                <input id="quotationSupplierId" class="form-control" type="number" min="1" value="1" readonly required>
+            </div>
+            <div class="form-group">
+                <label for="quotationRequestId">Supply Request ID</label>
+                <input id="quotationRequestId" class="form-control" type="number" min="1" step="1" required>
+            </div>
+            <div class="form-group">
+                <label for="quotationPrice">Price (LKR)</label>
+                <input id="quotationPrice" class="form-control" type="number" min="0.01" step="0.01" required>
+            </div>
+            <div class="form-group">
+                <label for="quotationQuantity">Available Quantity</label>
+                <input id="quotationQuantity" class="form-control" type="number" min="0.01" step="any" required>
+            </div>
+            <div class="form-group">
+                <label for="quotationDeliveryDate">Estimated Delivery Date</label>
+                <input id="quotationDeliveryDate" class="form-control" type="date" required>
+            </div>
+            <p id="quotationFormMessage" role="status" aria-live="polite"></p>
+            <div class="form-actions">
+                <button id="saveQuotationBtn" type="submit" class="btn btn-primary">Create Quotation</button>
+                <button id="cancelQuotationBtn" type="button" class="btn btn-secondary">Clear Form</button>
+            </div>
+        </form>
+    </div>
+    <div class="card">
+        <p id="quotationsMessage" role="status" aria-live="polite"></p>
+        <div class="table-container">
+            <table class="data-table">
+                <thead><tr>
+                    <th>Quotation ID</th><th>Request ID</th><th>Price (LKR)</th>
+                    <th>Available Quantity</th><th>Delivery Date</th><th>Status</th><th>Actions</th>
+                </tr></thead>
+                <tbody id="quotationsTableBody">
+                    <tr><td colspan="7" class="empty-state">Open Quotations to load records.</td></tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</section>
+
+<!-- SUPPLIER ORDERS -->
+<section id="orders" class="dashboard-section">
+    <div class="section-top">
+        <h2>Supplier Orders</h2>
+        <button type="button" class="btn btn-secondary" id="refreshOrdersBtn">Refresh Orders</button>
+    </div>
+    <p class="section-description">Track delivery status for your supplier orders.</p>
+    <div class="demo-note">Order creation and delivery status changes are disabled until farmer confirmation and authorization are integrated.</div>
+    <div class="card">
+        <p id="ordersMessage" role="status" aria-live="polite"></p>
+        <div class="table-container">
+            <table class="data-table">
+                <thead><tr>
+                    <th>Order ID</th><th>Quotation ID</th><th>Supplier ID</th>
+                    <th>Delivery Status</th><th>Order Date</th><th>Delivered At</th>
+                </tr></thead>
+                <tbody id="ordersTableBody"><tr><td colspan="6" class="empty-state">Loading supplier orders...</td></tr></tbody>
+            </table>
+        </div>
+    </div>
+</section>
+
+<!-- SUPPLIER PROFILE -->
+<section id="profile" class="dashboard-section">
+
+    <div class="section-top">
+        <h2>My Supplier Profile</h2>
+
+        <button id="refreshProfileBtn"
+                type="button"
+                class="btn btn-secondary">
+            Refresh Profile
+        </button>
+    </div>
+
+    <p class="section-description">
+        Supplier information is retrieved from the
+        Suppliers API using testing Supplier ID 1.
+    </p>
+
+    <div class="card">
+        <h3>Supplier Information</h3>
+
+        <div class="profile-grid">
+            <div class="profile-detail">
+                <small>Supplier ID</small>
+                <strong id="displaySupplierId">1</strong>
+            </div>
+
+            <div class="profile-detail">
+                <small>Supplier Name</small>
+                <strong id="displaySupplierName">Loading...</strong>
+            </div>
+
+            <div class="profile-detail">
+                <small>Email</small>
+                <strong id="displaySupplierEmail">Loading...</strong>
+            </div>
+
+            <div class="profile-detail">
+                <small>Phone Number</small>
+                <strong id="displaySupplierPhone">Loading...</strong>
+            </div>
+
+            <div class="profile-detail">
+                <small>Region</small>
+                <strong id="displaySupplierRegion">Loading...</strong>
+            </div>
+
+            <div class="profile-detail">
+                <small>Address</small>
+                <strong id="displaySupplierAddress">Loading...</strong>
+            </div>
+
+            <div class="profile-detail">
+                <small>Account Type</small>
+                <strong>Supplier</strong>
+            </div>
+        </div>
+
+        <p id="profileMessage"
+           role="status"
+           aria-live="polite"></p>
+    </div>
+
+</section>
+
+</main>
+</div>
+
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+
+    /* API CONFIGURATION */
+
+    const SUPPLIER_API = "https://localhost:7096/api";
+    const FARMER_API = "https://localhost:7054/api";
+
+    const SUPPLIER_ID = 1;
+
+    const PRODUCT_URL = `${SUPPLIER_API}/SupplyProducts`;
+    const SUPPLIER_URL = `${SUPPLIER_API}/Suppliers`;
+    const REQUEST_URL = `${FARMER_API}/SupplyRequests`;
+    const QUOTATION_URL = `${SUPPLIER_API}/SupplierQuotations`;
+    const ORDER_URL = `${SUPPLIER_API}/SupplierOrders`;
+
+    let products = [];
+    let quotations = [];
+    let orders = [];
+
+    const $ = id => document.getElementById(id);
+
+    /* NAVIGATION */
+
+    function showSection(id) {
+
+        document.querySelectorAll(".dashboard-section")
+            .forEach(section => {
+                section.classList.toggle(
+                    "active",
+                    section.id === id
+                );
+            });
+
+        document.querySelectorAll("[data-section]")
+            .forEach(link => {
+                link.classList.toggle(
+                    "active",
+                    link.dataset.section === id
+                );
+            });
+
+        window.location.hash = id;
+    }
+
+    document.querySelectorAll("[data-section]")
+        .forEach(link => {
+            link.addEventListener("click", event => {
+                event.preventDefault();
+
+                const section = link.dataset.section;
+
+                if (section === "add-product") {
+                    resetProductForm();
+                }
+
+                showSection(section);
+
+                if (section === "products") {
+                    loadProducts();
+                }
+
+                if (section === "requests") {
+                    loadSupplyRequests();
+                }
+                if (section === "quotations") {
+                    loadQuotations();
+                }
+                if (section === "orders") {
+                    loadOrders();
+                }
+            });
+        });
+
+    document.querySelectorAll("[data-open]")
+        .forEach(button => {
+            button.addEventListener("click", () => {
+
+                const section = button.dataset.open;
+
+                if (section === "add-product") {
+                    resetProductForm();
+                }
+
+                showSection(section);
+
+                if (section === "products") {
+                    loadProducts();
+                }
+
+                if (section === "requests") {
+                    loadSupplyRequests();
+                }
+                if (section === "quotations") {
+                    loadQuotations();
+                }
+                if (section === "orders") {
+                    loadOrders();
+                }
+            });
+        });
+
+    /* MESSAGES */
+
+    function setMessage(element, message, type = "info") {
+        if (!element) return;
+
+        element.textContent = message || "";
+        element.className = `feedback-${type}`;
+        element.hidden = !message || !message.trim();
+    }
+
+    /* API REQUEST */
+
+    async function apiRequest(url, options = {}) {
+
+        const response = await fetch(url, {
+            ...options,
+            headers: {
+                "Accept": "application/json",
+                ...(options.body ? {
+                    "Content-Type": "application/json"
+                } : {}),
+                ...(options.headers || {})
+            }
+        });
+
+        if (!response.ok) {
+
+            let message = `HTTP ${response.status}: Request failed`;
+
+            try {
+                const error = await response.json();
+
+                message =
+                    error.message ||
+                    error.title ||
+                    JSON.stringify(error.errors || error);
+
+            } catch {}
+
+            throw new Error(message);
+        }
+
+        if (response.status === 204) {
+            return null;
+        }
+
+        const text = await response.text();
+
+        return text ? JSON.parse(text) : null;
+    }
+
+    /* TABLE HELPERS */
+
+    function addCell(row, value) {
+        const cell = document.createElement("td");
+        cell.textContent = value ?? "";
+        row.appendChild(cell);
+        return cell;
+    }
+
+    function emptyRow(tbody, columns, message) {
+        const row = document.createElement("tr");
+        const cell = addCell(row, message);
+
+        cell.colSpan = columns;
+        cell.className = "empty-state";
+
+        tbody.appendChild(row);
+    }
+
+    function actionButton(text, className, callback) {
+        const button = document.createElement("button");
+
+        button.type = "button";
+        button.textContent = text;
+        button.className = className;
+        button.addEventListener("click", callback);
+
+        return button;
+    }
+
+    function money(value) {
+        return Number(value).toFixed(2);
+    }
+
+    /* SUPPLIER PROFILE */
+
+    async function loadSupplierProfile() {
+
+        try {
+            const supplier = await apiRequest(
+                `${SUPPLIER_URL}/${SUPPLIER_ID}`
+            );
+
+            if (!supplier || !supplier.supplierId) {
+                throw new Error("Invalid Supplier Profile response.");
+            }
+
+            $("displaySupplierId").textContent =
+                supplier.supplierId;
+
+            $("displaySupplierName").textContent =
+                supplier.supplierName || "-";
+
+            $("displaySupplierEmail").textContent =
+                supplier.email || "-";
+
+            $("displaySupplierPhone").textContent =
+                supplier.phoneNumber || "-";
+
+            $("displaySupplierRegion").textContent =
+                supplier.region || "-";
+
+            $("displaySupplierAddress").textContent =
+                supplier.address || "-";
+
+            $("welcomeSupplier").textContent =
+                `Welcome, ${supplier.supplierName || "Supplier"}! 🌿`;
+
+            setMessage($("profileMessage"), "");
+
+            return true;
+
+        } catch (error) {
+
+            console.error("Supplier Profile Error:", error);
+
+            $("displaySupplierName").textContent =
+                "Unable to load";
+
+            $("displaySupplierEmail").textContent = "-";
+            $("displaySupplierPhone").textContent = "-";
+            $("displaySupplierRegion").textContent = "-";
+            $("displaySupplierAddress").textContent = "-";
+
+            setMessage(
+                $("profileMessage"),
+                "Could not load Supplier Profile: " + error.message,
+                "error"
+            );
+
+            return false;
+        }
+    }
+
+    $("refreshProfileBtn").addEventListener(
+        "click",
+        async () => {
+            if (await loadSupplierProfile()) {
+                setMessage(
+                    $("profileMessage"),
+                    "Supplier Profile refreshed successfully!",
+                    "success"
+                );
+            }
+        }
+    );
+
+    /* SUPPLY PRODUCTS */
+
+    async function loadProducts() {
+
+        try {
+            const data = await apiRequest(PRODUCT_URL);
+
+            if (!Array.isArray(data)) {
+                throw new Error("Invalid Supply Products response.");
+            }
+
+            products = data.filter(
+                product =>
+                    Number(product.supplierId) === SUPPLIER_ID
+            );
+
+            renderProducts();
+
+            setMessage($("productsMessage"), "");
+
+            return true;
+
+        } catch (error) {
+
+            console.error("Product Load Error:", error);
+
+            setMessage(
+                $("productsMessage"),
+                "Could not load products: " + error.message,
+                "error"
+            );
+
+            return false;
+        }
+    }
+
+    function renderProducts() {
+
+        const tbody = $("productsTableBody");
+        tbody.replaceChildren();
+
+        products.forEach(product => {
+
+            const row = document.createElement("tr");
+
+            addCell(row, product.supplyProductId);
+            addCell(row, product.productName);
+            addCell(row, product.category);
+            addCell(row, money(product.unitPrice));
+            addCell(row, product.stockQuantity);
+            addCell(row, product.unit);
+
+            const cell = document.createElement("td");
+            const actions = document.createElement("div");
+
+            actions.className = "table-actions";
+
+            actions.append(
+                actionButton(
+                    "Edit",
+                    "edit-btn",
+                    () => editProduct(product)
+                ),
+                actionButton(
+                    "Delete",
+                    "delete-btn",
+                    () => deleteProduct(product)
+                )
+            );
+
+            cell.appendChild(actions);
+            row.appendChild(cell);
+
+            tbody.appendChild(row);
+        });
+
+        if (products.length === 0) {
+            emptyRow(
+                tbody,
+                7,
+                "No products found for this supplier."
+            );
+        }
+
+        $("totalProducts").textContent = products.length;
+    }
+
+    /* PRODUCT FORM */
+
+    function resetProductForm() {
+
+        $("productForm").reset();
+
+        $("editProductId").value = "";
+        $("productAvailable").value = "true";
+
+        $("productFormTitle").textContent =
+            "Add New Supply Product";
+
+        $("saveProductBtn").textContent =
+            "Save Product";
+
+        setMessage($("productMessage"), "");
+    }
+
+    function editProduct(product) {
+
+        $("editProductId").value =
+            product.supplyProductId;
+
+        $("productName").value =
+            product.productName;
+
+        $("productPrice").value =
+            product.unitPrice;
+
+        $("productStock").value =
+            product.stockQuantity;
+
+        const categorySelect = $("productCategory");
+
+        if (![...categorySelect.options].some(
+            option => option.value === product.category
+        )) {
+            categorySelect.add(
+                new Option(product.category, product.category)
+            );
+        }
+
+        categorySelect.value = product.category;
+
+        const unitSelect = $("productUnit");
+
+        if (![...unitSelect.options].some(
+            option => option.value === product.unit
+        )) {
+            unitSelect.add(
+                new Option(product.unit, product.unit)
+            );
+        }
+
+        unitSelect.value = product.unit;
+
+        $("productAvailable").value =
+            String(product.isAvailable);
+
+        $("productFormTitle").textContent =
+            "Edit Supply Product";
+
+        $("saveProductBtn").textContent =
+            "Update Product";
+
+        setMessage($("productMessage"), "");
+
+        showSection("add-product");
+    }
+
+    $("productForm").addEventListener(
+        "submit",
+        async event => {
+
+            event.preventDefault();
+
+            const id = $("editProductId").value;
+
+            const productData = {
+                productName: $("productName").value.trim(),
+                category: $("productCategory").value,
+                unitPrice: Number($("productPrice").value),
+                stockQuantity: Number($("productStock").value),
+                unit: $("productUnit").value,
+                isAvailable:
+                    $("productAvailable").value === "true"
+            };
+
+            if (
+                !productData.productName ||
+                !productData.category ||
+                !Number.isFinite(productData.unitPrice) ||
+                productData.unitPrice <= 0 ||
+                !Number.isInteger(productData.stockQuantity) ||
+                productData.stockQuantity < 0 ||
+                !productData.unit
+            ) {
+                setMessage(
+                    $("productMessage"),
+                    "Please enter valid product details.",
+                    "error"
+                );
+                return;
+            }
+
+            $("saveProductBtn").disabled = true;
+
+            try {
+
+                await apiRequest(
+                    id
+                        ? `${PRODUCT_URL}/${id}`
+                        : PRODUCT_URL,
+                    {
+                        method: id ? "PUT" : "POST",
+                        body: JSON.stringify(
+                            id
+                                ? productData
+                                : {
+                                    supplierId: SUPPLIER_ID,
+                                    ...productData
+                                }
+                        )
+                    }
+                );
+
+                resetProductForm();
+                showSection("products");
+
+                if (await loadProducts()) {
+                    setMessage(
+                        $("productsMessage"),
+                        id
+                            ? "Product updated successfully!"
+                            : "Product added successfully!",
+                        "success"
+                    );
+                }
+
+            } catch (error) {
+
+                console.error("Product Save Error:", error);
+
+                setMessage(
+                    $("productMessage"),
+                    "Product save failed: " + error.message,
+                    "error"
+                );
+
+            } finally {
+                $("saveProductBtn").disabled = false;
+            }
+        }
+    );
+
+    async function deleteProduct(product) {
+
+        if (!confirm(
+            `Permanently delete product "${product.productName}"?`
+        )) {
+            return;
+        }
+
+        try {
+
+            await apiRequest(
+                `${PRODUCT_URL}/${product.supplyProductId}`,
+                {
+                    method: "DELETE"
+                }
+            );
+
+            if (await loadProducts()) {
+                setMessage(
+                    $("productsMessage"),
+                    "Product deleted successfully!",
+                    "success"
+                );
+            }
+
+        } catch (error) {
+
+            console.error("Product Delete Error:", error);
+
+            setMessage(
+                $("productsMessage"),
+                "Product delete failed: " + error.message,
+                "error"
+            );
+        }
+    }
+
+    $("cancelProduct").addEventListener(
+        "click",
+        () => {
+            resetProductForm();
+            showSection("products");
+        }
+    );
+
+    /* FARMER SUPPLY REQUESTS - READ ONLY */
+
+    async function loadSupplyRequests() {
+
+        const tbody = $("requestsTableBody");
+
+        try {
+
+            const data = await apiRequest(REQUEST_URL);
+
+            if (!Array.isArray(data)) {
+                throw new Error("Invalid Supply Requests response.");
+            }
+
+            tbody.replaceChildren();
+
+            data.forEach(request => {
+
+                const row = document.createElement("tr");
+
+                addCell(row, request.supplyRequestId);
+                addCell(row, request.farmerId);
+                addCell(row, request.supplyName);
+                addCell(row, request.quantity);
+                addCell(row, request.status);
+
+                tbody.appendChild(row);
+            });
+
+            if (data.length === 0) {
+                emptyRow(
+                    tbody,
+                    5,
+                    "No supply requests available yet."
+                );
+            }
+
+            $("totalRequests").textContent = data.length;
+
+            setMessage($("requestsMessage"), "");
+
+            return true;
+
+        } catch (error) {
+
+            console.error("Supply Requests Error:", error);
+
+            tbody.replaceChildren();
+
+            emptyRow(
+                tbody,
+                5,
+                "Could not load farmer requests."
+            );
+
+            setMessage(
+                $("requestsMessage"),
+                "Could not load Supply Requests: " + error.message,
+                "error"
+            );
+
+            return false;
+        }
+    }
+
+    $("refreshRequestsBtn").addEventListener(
+        "click",
+        async () => {
+
+            if (await loadSupplyRequests()) {
+                setMessage(
+                    $("requestsMessage"),
+                    "Supply Requests refreshed successfully!",
+                    "success"
+                );
+            }
+        }
+    );
+
+    /* SUPPLIER QUOTATIONS */
+
+    function resetQuotationForm() {
+        $("quotationForm").reset();
+        $("editQuotationId").value = "";
+        $("quotationSupplierId").value = SUPPLIER_ID;
+        $("quotationRequestId").readOnly = false;
+        $("quotationFormTitle").textContent = "Create Quotation";
+        $("saveQuotationBtn").textContent = "Create Quotation";
+        setMessage($("quotationFormMessage"), "");
+    }
+
+    function quotationDate(value) {
+        return value ? String(value).slice(0, 10) : "";
+    }
+
+    async function loadQuotations() {
+        const tbody = $("quotationsTableBody");
+        tbody.replaceChildren();
+        emptyRow(tbody, 7, "Loading quotations...");
+        setMessage($("quotationsMessage"), "");
+
+        try {
+            const data = await apiRequest(QUOTATION_URL);
+            if (!Array.isArray(data)) throw new Error("Invalid Quotations response.");
+            quotations = data.filter(q => Number(q.supplierId) === SUPPLIER_ID);
+            tbody.replaceChildren();
+
+            quotations.forEach(q => {
+                const row = document.createElement("tr");
+                addCell(row, q.quotationId);
+                addCell(row, q.supplyRequestId);
+                addCell(row, money(q.price));
+                addCell(row, q.availableQuantity);
+                addCell(row, quotationDate(q.estimatedDeliveryDate));
+                addCell(row, q.status || "—");
+
+                const cell = document.createElement("td");
+                const actions = document.createElement("div");
+                actions.className = "table-actions";
+                actions.append(
+                    actionButton("Edit", "edit-btn", () => editQuotation(q)),
+                    actionButton("Delete", "delete-btn", () => deleteQuotation(q))
+                );
+                cell.appendChild(actions);
+                row.appendChild(cell);
+                tbody.appendChild(row);
+            });
+
+            if (!quotations.length) emptyRow(tbody, 7, "No quotations found for this supplier.");
+            $("totalQuotations").textContent = quotations.length;
+            return true;
+        } catch (error) {
+            quotations = [];
+            $("totalQuotations").textContent = "—";
+            tbody.replaceChildren();
+            emptyRow(tbody, 7, "Unable to load quotations.");
+            setMessage($("quotationsMessage"), "Could not load quotations: " + error.message, "error");
+            return false;
+        }
+    }
+
+    function editQuotation(q) {
+        $("editQuotationId").value = q.quotationId;
+        $("quotationSupplierId").value = q.supplierId;
+        $("quotationRequestId").value = q.supplyRequestId;
+        $("quotationRequestId").readOnly = true;
+        $("quotationPrice").value = q.price;
+        $("quotationQuantity").value = q.availableQuantity;
+        $("quotationDeliveryDate").value = quotationDate(q.estimatedDeliveryDate);
+        $("quotationFormTitle").textContent = "Edit Quotation #" + q.quotationId;
+        $("saveQuotationBtn").textContent = "Update Quotation";
+        setMessage($("quotationFormMessage"), "");
+        $("quotationForm").scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+
+    $("quotationForm").addEventListener("submit", async event => {
+        event.preventDefault();
+        const id = $("editQuotationId").value;
+        const requestId = Number($("quotationRequestId").value);
+        const price = Number($("quotationPrice").value);
+        const quantity = Number($("quotationQuantity").value);
+        const deliveryDate = $("quotationDeliveryDate").value;
+
+        if (!Number.isInteger(requestId) || requestId < 1 ||
+            !Number.isFinite(price) || price <= 0 ||
+            !Number.isFinite(quantity) || quantity <= 0 || !deliveryDate) {
+            setMessage($("quotationFormMessage"), "Please enter valid quotation details.", "error");
+            return;
+        }
+
+        const dto = {
+            price,
+            availableQuantity: quantity,
+            estimatedDeliveryDate: deliveryDate + "T00:00:00"
+        };
+        if (!id) {
+            dto.supplierId = SUPPLIER_ID;
+            dto.supplyRequestId = requestId;
+        }
+
+        $("saveQuotationBtn").disabled = true;
+        try {
+            await apiRequest(id ? `${QUOTATION_URL}/${id}` : QUOTATION_URL, {
+                method: id ? "PUT" : "POST",
+                body: JSON.stringify(dto)
+            });
+            resetQuotationForm();
+            if (await loadQuotations()) {
+                setMessage($("quotationsMessage"), id ? "Quotation updated successfully!" : "Quotation created successfully!", "success");
+            }
+        } catch (error) {
+            setMessage($("quotationFormMessage"), "Quotation save failed: " + error.message, "error");
+        } finally {
+            $("saveQuotationBtn").disabled = false;
+        }
+    });
+
+    async function deleteQuotation(q) {
+        if (!confirm(`Delete quotation #${q.quotationId}?`)) return;
+        try {
+            await apiRequest(`${QUOTATION_URL}/${q.quotationId}`, { method: "DELETE" });
+            if (await loadQuotations()) {
+                setMessage($("quotationsMessage"), "Quotation deleted successfully!", "success");
+            }
+        } catch (error) {
+            setMessage($("quotationsMessage"), "Quotation delete failed: " + error.message, "error");
+        }
+    }
+
+    $("refreshQuotationsBtn").addEventListener("click", loadQuotations);
+    $("cancelQuotationBtn").addEventListener("click", resetQuotationForm);
+
+    /* SUPPLIER ORDERS - READ ONLY */
+    async function loadOrders() {
+        const tbody = $("ordersTableBody");
+        const message = $("ordersMessage");
+        try {
+            setMessage(message, "Loading supplier orders...", "info");
+            const data = await apiRequest(ORDER_URL);
+            if (!Array.isArray(data)) throw new Error("Invalid Supplier Orders response.");
+            orders = data.filter(order => Number(order.supplierId) === SUPPLIER_ID);
+            tbody.replaceChildren();
+            for (const order of orders) {
+                const row = document.createElement("tr");
+                const fields = [
+                    order.supplierOrderId,
+                    order.quotationId,
+                    order.supplierId,
+                    order.deliveryStatus || "Pending",
+                    order.orderDate ? new Date(order.orderDate).toLocaleString() : "—",
+                    order.deliveredAt ? new Date(order.deliveredAt).toLocaleString() : "—"
+                ];
+                for (const value of fields) {
+                    const cell = document.createElement("td");
+                    cell.textContent = value ?? "—";
+                    row.appendChild(cell);
+                }
+                tbody.appendChild(row);
+            }
+            if (orders.length === 0) {
+                const row = document.createElement("tr");
+                const cell = document.createElement("td");
+                cell.colSpan = 6;
+                cell.className = "empty-state";
+                cell.textContent = "No supplier orders found.";
+                row.appendChild(cell);
+                tbody.appendChild(row);
+            }
+            $("totalOrders").textContent = orders.length;
+            setMessage(message, "", "info");
+        } catch (error) {
+            console.error("Supplier Orders Error:", error);
+            tbody.replaceChildren();
+            const row = document.createElement("tr");
+            const cell = document.createElement("td");
+            cell.colSpan = 6;
+            cell.className = "empty-state";
+            cell.textContent = "Unable to load supplier orders.";
+            row.appendChild(cell);
+            tbody.appendChild(row);
+            $("totalOrders").textContent = "—";
+            setMessage(message, "Could not load Supplier Orders: " + error.message, "error");
+        }
+    }
+
+    $("refreshOrdersBtn").addEventListener("click", loadOrders);
+
+    /* DASHBOARD INITIALIZATION */
+
+    resetProductForm();
+    resetQuotationForm();
+
+    const validSections = [
+        "overview",
+        "products",
+        "add-product",
+        "requests",
+        "quotations",
+        "orders",
+        "profile"
+    ];
+
+    const initialSection =
+        window.location.hash.replace("#", "");
+
+    if (validSections.includes(initialSection)) {
+        showSection(initialSection);
+        if (initialSection === "quotations") loadQuotations();
+        if (initialSection === "orders") loadOrders();
+    }
+
+    async function initializeDashboard() {
+
+        await loadSupplierProfile();
+        await loadProducts();
+        await loadSupplyRequests();
+
+        await loadQuotations();
+        await loadOrders();
+    }
+
+    initializeDashboard();
+
+});
+</script>
+
+</body>
+</html>

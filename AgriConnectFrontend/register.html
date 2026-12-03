@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <meta name="description"
+          content="Create your AgriConnect account.">
+
+    <title>Register | AgriConnect</title>
+
+
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+    <header class="navbar">
+
+        <a href="index.html" class="logo">
+            🌱 Agri<span>Connect</span>
+        </a>
+
+        <nav class="nav-links">
+            <a href="index.html">Home</a>
+            <a href="login.html">Login</a>
+        </nav>
+
+    </header>
+
+    <main class="auth-page">
+
+        <div class="auth-container"
+             style="max-width: 600px;">
+
+            <h2>Create Your Account</h2>
+
+            <p class="auth-subtitle">
+                Join AgriConnect and get started
+                with smart agricultural management.
+            </p>
+
+            <div id="registerMessage"
+                 role="status"
+                 aria-live="polite"></div>
+
+            <form id="registerForm">
+
+                <div class="form-group">
+
+                    <label for="fullName">
+                        Full Name
+                    </label>
+
+                    <input
+                        type="text"
+                        id="fullName"
+                        name="fullName"
+                        class="form-control"
+                        placeholder="Enter your full name"
+                        autocomplete="name"
+                        required
+                    >
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label for="email">
+                        Email Address
+                    </label>
+
+                    <input
+                        type="email"
+                        id="email"
+                        name="email"
+                        class="form-control"
+                        placeholder="Enter your email address"
+                        autocomplete="email"
+                        required
+                    >
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label for="phone">
+                        Phone Number
+                    </label>
+
+                    <input
+                        type="tel"
+                        id="phone"
+                        name="phone"
+                        class="form-control"
+                        placeholder="Enter your phone number"
+                        autocomplete="tel"
+                        pattern="[0-9+() -]{7,20}"
+                        title="Enter a valid phone number"
+                        required
+                    >
+
+                </div>
+
+                <div class="form-group">
+
+                    <label for="location">
+                        Location
+                    </label>
+
+                    <input
+                        type="text"
+                        id="location"
+                        name="location"
+                        class="form-control"
+                        placeholder="Enter your city or district"
+                        required
+                    >
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label for="role">
+                        Register As
+                    </label>
+
+                    <select
+                        id="role"
+                        name="role"
+                        class="form-control"
+                        required
+                    >
+
+                        <option value="">
+                            -- Select Account Type --
+                        </option>
+
+                        <option value="farmer">
+                            Farmer
+                        </option>
+
+                        <option value="supplier">
+                            Supplier
+                        </option>
+
+                    </select>
+
+                </div>
+
+
+                <div class="form-group"
+                     id="farmerFields"
+                     hidden>
+
+                    <label for="farmName">
+                        Farm Name (Optional)
+                    </label>
+
+                    <input
+                        type="text"
+                        id="farmName"
+                        name="farmName"
+                        class="form-control"
+                        placeholder="Enter your farm name"
+                        disabled
+                    >
+
+                </div>
+
+                <div class="form-group"
+                     id="supplierFields"
+                     hidden>
+
+                    <label for="companyName">
+                        Company / Business Name
+                    </label>
+
+                    <input
+                        type="text"
+                        id="companyName"
+                        name="companyName"
+                        class="form-control"
+                        placeholder="Enter your business name"
+                        disabled
+                    >
+
+                </div>
+
+                <div class="form-group">
+
+                    <label for="password">
+                        Password
+                    </label>
+
+                    <input
+                        type="password"
+                        id="password"
+                        name="password"
+                        class="form-control"
+                        placeholder="Create a password"
+                        autocomplete="new-password"
+                        minlength="8"
+                        required
+                    >
+
+                    <small>
+                        Password must contain at least
+                        8 characters.
+                    </small>
+
+                </div>
+
+                <div class="form-group">
+
+                    <label for="confirmPassword">
+                        Confirm Password
+                    </label>
+
+                    <input
+                        type="password"
+                        id="confirmPassword"
+                        name="confirmPassword"
+                        class="form-control"
+                        placeholder="Confirm your password"
+                        autocomplete="new-password"
+                        minlength="8"
+                        required
+                    >
+
+                </div>
+
+                <div class="form-group">
+
+                    <label style="font-weight: normal;">
+
+                        <input
+                            type="checkbox"
+                            id="terms"
+                            name="terms"
+                            required
+                            style="width: auto; margin-right: 8px;"
+                        >
+
+                        I understand this is an
+                        AgriConnect registration request.
+
+                    </label>
+
+                </div>
+
+                <button
+                    type="submit"
+                    class="btn btn-primary btn-full">
+
+                    Create Account
+
+                </button>
+
+            </form>
+
+            <div class="auth-footer">
+
+                <p>
+                    Already have an account?
+
+                    <a href="login.html">
+                        Login Here
+                    </a>
+                </p>
+
+                <p style="margin-top: 15px;">
+
+                    <a href="index.html">
+                        ← Back to Home
+                    </a>
+
+                </p>
+
+            </div>
+
+        </div>
+
+    </main>
+
+    <footer class="footer">
+
+        <p>
+            &copy; 2026 AgriConnect.
+            All Rights Reserved.
+        </p>
+
+    </footer>
+
+    <script src="js/app.js"></script>
+
+    <script>
+    document.addEventListener("DOMContentLoaded", () => {
+        const form = document.getElementById("registerForm");
+        const roleSelect = document.getElementById("role");
+        const message = document.getElementById("registerMessage");
+        const submitButton = form.querySelector('button[type="submit"]');
+        const farmerFields = document.getElementById("farmerFields");
+        const supplierFields = document.getElementById("supplierFields");
+        const farmName = document.getElementById("farmName");
+        const companyName = document.getElementById("companyName");
+
+        function showMessage(text, success = false) {
+            message.className = success ? "alert alert-success" : "alert alert-error";
+            message.textContent = text;
+        }
+
+        roleSelect.addEventListener("change", () => {
+            const isFarmer = roleSelect.value === "farmer";
+            const isSupplier = roleSelect.value === "supplier";
+            farmerFields.hidden = !isFarmer;
+            supplierFields.hidden = !isSupplier;
+            farmName.disabled = !isFarmer;
+            companyName.disabled = !isSupplier;
+            companyName.required = isSupplier;
+        });
+
+        form.addEventListener("submit", async (event) => {
+            event.preventDefault();
+            const role = roleSelect.value;
+            const password = document.getElementById("password").value;
+            const confirmPassword = document.getElementById("confirmPassword").value;
+
+            if (password !== confirmPassword) {
+                showMessage("Passwords do not match. Please try again.");
+                return;
+            }
+            if (role !== "farmer") {
+                showMessage(role === "supplier"
+                    ? "Supplier registration is not connected yet."
+                    : "Please select Farmer to register.");
+                return;
+            }
+
+            const farmer = {
+                fullName: document.getElementById("fullName").value.trim(),
+                email: document.getElementById("email").value.trim(),
+                phoneNumber: document.getElementById("phone").value.trim(),
+                address: document.getElementById("location").value.trim(),
+                password
+            };
+
+            submitButton.disabled = true;
+            submitButton.textContent = "Creating account...";
+            message.textContent = "";
+
+            try {
+                const response = await fetch("https://localhost:7054/api/Farmers", {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json", "Accept": "application/json" },
+                    body: JSON.stringify(farmer)
+                });
+                const raw = await response.text();
+                let result = {};
+                try { result = raw ? JSON.parse(raw) : {}; } catch { /* non-JSON response */ }
+
+                if (!response.ok) {
+                    const validation = result.errors
+                        ? Object.values(result.errors).flat().join(" ")
+                        : "";
+                    showMessage(validation || result.message || result.title ||
+                        `Registration failed (HTTP ${response.status}).`);
+                    return;
+                }
+
+                showMessage("Farmer account created! Please log in with your new credentials.", true);
+                form.reset();
+                roleSelect.dispatchEvent(new Event("change"));
+                // Do not store the password or automatically authenticate on registration.
+                setTimeout(() => { window.location.href = "login.html"; }, 1500);
+            } catch (error) {
+                console.error("Registration request failed:", error);
+                showMessage("Cannot connect to Farmer API. Check that the API is running and Live Server is allowed by CORS.");
+            } finally {
+                submitButton.disabled = false;
+                submitButton.textContent = "Create Account";
+            }
+        });
+    });
+    </script>
+
+</body>
+</html>

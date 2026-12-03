@@ -1,0 +1,1768 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Farmer Dashboard | AgriConnect</title>
+<link rel="stylesheet" href="../css/style.css">
+
+<style>
+.dashboard-section {
+    display: none;
+}
+.dashboard-section.active {
+    display: block;
+    animation: fadeUp .3s ease;
+}
+@keyframes fadeUp {
+    from { opacity: .5; transform: translateY(8px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+.api-status {
+    padding: 12px 16px;
+    border-radius: 10px;
+    margin-bottom: 20px;
+    background: #e3f2fd;
+    color: #1565c0;
+}
+.api-status.success {
+    background: #e8f5e9;
+    color: #1b5e20;
+}
+.api-status.error {
+    background: #ffebee;
+    color: #b71c1c;
+}
+.api-status:empty,
+.api-status[hidden] {
+    display: none !important;
+}
+
+/* HOME HERO */
+.new-farm-hero {
+    min-height: 290px;
+    border-radius: 22px;
+    margin-bottom: 30px;
+    background:
+        linear-gradient(90deg, rgba(13,49,28,.9), rgba(13,49,28,.2)),
+        url('../images/farm-banner.jpeg') center/cover;
+    display: flex;
+    align-items: center;
+    padding: 38px;
+    overflow: hidden;
+    box-shadow: 0 8px 24px rgba(28,75,39,.13);
+}
+.new-farm-hero-content {
+    max-width: 590px;
+    color: white;
+}
+.hero-tag {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 1.5px;
+    color: #dcf5d1;
+    margin-bottom: 16px;
+}
+.new-farm-hero h2 {
+    font-size: clamp(26px, 3vw, 38px);
+    line-height: 1.2;
+    color: white;
+    margin: 0 0 12px;
+}
+.new-farm-hero p {
+    color: #f0f7ed;
+    line-height: 1.7;
+    margin-bottom: 22px;
+}
+.hero-button {
+    background: #f2f8e9;
+    color: #215b32;
+    border: 0;
+    border-radius: 10px;
+    padding: 13px 22px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: .25s;
+}
+.hero-button:hover {
+    background: white;
+    transform: translateY(-2px);
+}
+
+/* HOME HEADINGS */
+.home-section-heading {
+    margin: 28px 0 18px;
+}
+.section-eyebrow {
+    color: #6a9871;
+    font-size: 11px;
+    letter-spacing: 1.5px;
+    font-weight: 800;
+}
+.home-section-heading h2 {
+    margin: 7px 0;
+    font-size: 24px;
+    color: #244e31;
+}
+.home-section-heading p {
+    color: #819087;
+    font-size: 14px;
+}
+
+/* STATISTICS */
+.new-stats-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 16px;
+}
+.new-stat-card {
+    background: white;
+    border: 1px solid #e3ede2;
+    border-radius: 17px;
+    padding: 21px 16px;
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    box-shadow: 0 4px 16px rgba(28,75,39,.04);
+    transition: .25s;
+}
+.new-stat-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 9px 22px rgba(28,75,39,.09);
+}
+.new-stat-icon {
+    background: #edf7e9;
+    border-radius: 14px;
+    padding: 13px;
+    font-size: 25px;
+    flex-shrink: 0;
+}
+.new-stat-info {
+    min-width: 0;
+}
+.new-stat-info span {
+    display: block;
+    font-size: 12px;
+    color: #6c7e70;
+    margin-bottom: 5px;
+}
+.new-stat-info strong {
+    display: block;
+    font-size: 29px;
+    color: #245c36;
+}
+.new-stat-info strong.account-type-text {
+    font-size: 21px;
+}
+.new-stat-info small {
+    color: #93a096;
+    font-size: 11px;
+}
+
+/* PHOTO ACTION CARDS */
+.new-action-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 18px;
+}
+.new-action-card {
+    background: white;
+    border: 1px solid #e4eee3;
+    border-radius: 18px;
+    overflow: hidden;
+    cursor: pointer;
+    text-align: left;
+    padding: 0;
+    box-shadow: 0 4px 16px rgba(30,65,36,.05);
+    transition: .3s;
+    font-family: inherit;
+}
+.new-action-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 12px 25px rgba(30,65,36,.13);
+}
+.new-action-card img {
+    width: 100%;
+    height: 145px;
+    object-fit: cover;
+    display: block;
+}
+.new-action-content {
+    padding: 18px;
+}
+.new-action-content span {
+    display: block;
+    font-weight: 700;
+    color: #245c36;
+    font-size: 16px;
+}
+.new-action-content small {
+    display: block;
+    color: #809087;
+    font-size: 12px;
+    margin: 9px 0 18px;
+    line-height: 1.5;
+}
+.new-action-content b {
+    color: #43854c;
+    font-size: 12px;
+}
+
+/* BOTTOM BANNER */
+.farm-bottom-banner {
+    background: linear-gradient(110deg, #eaf5e6, #f5f9ef);
+    border: 1px solid #dcebd6;
+    border-radius: 19px;
+    padding: 27px 30px;
+    margin-top: 30px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+}
+.farm-bottom-banner span {
+    font-size: 11px;
+    letter-spacing: 1px;
+    color: #648c64;
+    font-weight: 800;
+}
+.farm-bottom-banner h3 {
+    margin: 9px 0;
+    color: #285735;
+    font-size: 19px;
+}
+.farm-bottom-banner p {
+    color: #78917c;
+    font-size: 13px;
+}
+.farm-profile-button {
+    border: 0;
+    background: #2c6a3c;
+    color: white;
+    padding: 13px 20px;
+    border-radius: 10px;
+    cursor: pointer;
+    white-space: nowrap;
+    font-weight: 700;
+}
+
+/* OTHER DASHBOARD SECTIONS */
+.table-actions {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+.table-actions button {
+    padding: 7px 12px;
+    border: 0;
+    border-radius: 6px;
+    cursor: pointer;
+}
+.btn-danger {
+    background: #c62828;
+    color: white;
+}
+.section-note {
+    margin: 12px 0;
+    color: #666;
+    font-size: 14px;
+}
+.form-actions {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-top: 15px;
+}
+button:disabled {
+    opacity: .6;
+    cursor: not-allowed;
+}
+.profile-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 16px;
+}
+.profile-detail {
+    background: #f4faf4;
+    border: 1px solid #d9eadd;
+    padding: 16px;
+    border-radius: 10px;
+}
+.profile-detail small {
+    display: block;
+    color: #607568;
+    margin-bottom: 6px;
+}
+.profile-detail strong {
+    overflow-wrap: anywhere;
+}
+.profile-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-bottom: 16px;
+}
+
+/* RESPONSIVE */
+@media (max-width: 1200px) {
+    .new-stats-grid,
+    .new-action-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+@media (max-width: 600px) {
+    .new-farm-hero {
+        min-height: 240px;
+        padding: 24px;
+    }
+    .new-stats-grid,
+    .new-action-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px;
+    }
+    .new-stat-card {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+    .new-action-card img {
+        height: 100px;
+    }
+    .new-action-content {
+        padding: 12px;
+    }
+    .farm-bottom-banner {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+}
+@media (max-width: 380px) {
+    .new-stats-grid,
+    .new-action-grid {
+        grid-template-columns: 1fr;
+    }
+}
+</style>
+</head>
+
+<body>
+<div class="dashboard-layout">
+
+<aside class="sidebar">
+    <div class="sidebar-logo">🌱 AgriConnect</div>
+    <nav class="sidebar-menu">
+        <a href="#overview" data-section="overview" class="active">🏠 Dashboard</a>
+        <a href="#crops" data-section="crops">🌾 My Crops</a>
+        <a href="#add-crop" data-section="add-crop">➕ Add Crop</a>
+        <a href="#requests" data-section="requests">📋 Supply Requests</a>
+        <a href="#orders" data-section="orders">📦 Farmer Orders</a>
+        <a href="#profile" data-section="profile">👤 My Profile</a>
+        <a href="../login.html">🚪 Back to Login</a>
+    </nav>
+</aside>
+
+<main class="dashboard-main">
+
+<div class="dashboard-header">
+    <div>
+        <h1>Farmer Dashboard</h1>
+        <p>Manage crops, requests, orders and profile</p>
+    </div>
+    <a href="../index.html" class="btn btn-secondary">Home</a>
+</div>
+
+<div id="apiStatus" class="api-status" role="status" aria-live="polite">
+    Connecting to Farmer API...
+</div>
+
+<!-- OVERVIEW -->
+<section id="overview" class="dashboard-section active">
+
+    <div class="new-farm-hero">
+        <div class="new-farm-hero-content">
+            <span class="hero-tag">🌱 AGRICONNECT FARMER PORTAL</span>
+            <h2 id="welcomeTitle">Welcome, Farmer! 🌾</h2>
+            <p>Grow smarter, manage better, and make every harvest count.</p>
+            <button type="button" class="hero-button" data-open="add-crop">
+                + Add New Crop
+            </button>
+        </div>
+    </div>
+
+    <div class="home-section-heading">
+        <span class="section-eyebrow">YOUR FARM AT A GLANCE</span>
+        <h2>Farm Overview 🌿</h2>
+        <p>Here's what's happening on your farm.</p>
+    </div>
+
+    <div class="new-stats-grid">
+        <div class="new-stat-card">
+            <div class="new-stat-icon">🌾</div>
+            <div class="new-stat-info">
+                <span>Total Crop Listings</span>
+                <strong id="cropCount">0</strong>
+                <small>My agricultural products</small>
+            </div>
+        </div>
+
+        <div class="new-stat-card">
+            <div class="new-stat-icon">📋</div>
+            <div class="new-stat-info">
+                <span>Supply Requests</span>
+                <strong id="requestCount">0</strong>
+                <small>Submitted requests</small>
+            </div>
+        </div>
+
+        <div class="new-stat-card">
+            <div class="new-stat-icon">📦</div>
+            <div class="new-stat-info">
+                <span>Farmer Orders</span>
+                <strong id="orderCount">0</strong>
+                <small>My total orders</small>
+            </div>
+        </div>
+
+        <div class="new-stat-card">
+            <div class="new-stat-icon">👨‍🌾</div>
+            <div class="new-stat-info">
+                <span>Account Type</span>
+                <strong class="account-type-text">Farmer</strong>
+                <small>AgriConnect Member</small>
+            </div>
+        </div>
+    </div>
+
+    <div class="home-section-heading">
+        <span class="section-eyebrow">MANAGE YOUR FARM</span>
+        <h2>Quick Actions ✨</h2>
+        <p>Everything you need, just one click away.</p>
+    </div>
+
+    <div class="new-action-grid">
+        <button type="button" class="new-action-card" data-open="add-crop">
+            <div class="new-action-content">
+                <span>🌱 Add New Crop</span>
+                <small>List your agricultural products</small>
+                <b>Get Started →</b>
+            </div>
+        </button>
+
+        <button type="button" class="new-action-card" data-open="crops">
+            <div class="new-action-content">
+                <span>🌾 My Crops</span>
+                <small>View and manage crop listings</small>
+                <b>Explore →</b>
+            </div>
+        </button>
+
+        <button type="button" class="new-action-card" data-open="requests">
+            <div class="new-action-content">
+                <span>📋 Supply Requests</span>
+                <small>Manage your farming supplies</small>
+                <b>View Requests →</b>
+            </div>
+        </button>
+
+        <button type="button" class="new-action-card" data-open="orders">
+            <div class="new-action-content">
+                <span>📦 Farmer Orders</span>
+                <small>Track and manage your orders</small>
+                <b>View Orders →</b>
+            </div>
+        </button>
+    </div>
+
+    <div class="farm-bottom-banner">
+        <div>
+            <span>🌿 GROW WITH AGRICONNECT</span>
+            <h3>Every great harvest begins with a small seed.</h3>
+            <p>Your farming journey, made simpler.</p>
+        </div>
+        <button type="button" class="farm-profile-button" data-open="profile">
+            My Profile →
+        </button>
+    </div>
+</section>
+
+<!-- CROPS -->
+<section id="crops" class="dashboard-section">
+    <div class="card-header">
+        <h2>My Crop Listings</h2>
+        <button type="button" class="btn btn-primary" data-open="add-crop">
+            + Add Crop
+        </button>
+    </div>
+
+    <p class="section-note">Showing crop listings for your signed-in Farmer account.</p>
+
+    <div class="card">
+        <div class="table-container">
+            <table class="data-table">
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Crop</th>
+                        <th>Quantity</th>
+                        <th>Price / Unit (LKR)</th>
+                        <th>Availability</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody id="cropTable">
+                    <tr><td colspan="6">Loading crops...</td></tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</section>
+
+<!-- ADD CROP -->
+<section id="add-crop" class="dashboard-section">
+    <h2 id="cropFormTitle">Add New Crop</h2>
+
+    <div class="card">
+        <form id="cropForm">
+            <input type="hidden" id="editCropId">
+
+            <div class="form-group">
+                <label for="farmerId">Farmer ID</label>
+                <input id="farmerId" type="number" class="form-control" readonly>
+            </div>
+
+            <div class="form-group">
+                <label for="cropName">Crop Name</label>
+                <input id="cropName" class="form-control" maxlength="100" required>
+            </div>
+
+            <div class="form-group">
+                <label for="cropQuantity">Quantity</label>
+                <input id="cropQuantity" type="number" min="0.01" step="0.01"
+                       class="form-control" required>
+            </div>
+
+            <div class="form-group">
+                <label for="cropPrice">Price per Unit (LKR)</label>
+                <input id="cropPrice" type="number" min="0.01" step="0.01"
+                       class="form-control" required>
+            </div>
+
+            <div class="form-group">
+                <label for="cropUnit">Unit</label>
+                <select id="cropUnit" class="form-control">
+                    <option value="kg">kg</option>
+                    <option value="g">g</option>
+                    <option value="ton">ton</option>
+                    <option value="piece">piece</option>
+                    <option value="bundle">bundle</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="cropAvailable">Availability</label>
+                <select id="cropAvailable" class="form-control">
+                    <option value="true">Available</option>
+                    <option value="false">Unavailable</option>
+                </select>
+            </div>
+
+            <div class="form-actions">
+                <button id="saveCropBtn" type="submit" class="btn btn-primary">
+                    Save Crop
+                </button>
+                <button type="button" class="btn btn-secondary" data-open="crops">
+                    Cancel
+                </button>
+            </div>
+        </form>
+    </div>
+</section>
+
+<!-- SUPPLY REQUESTS -->
+<section id="requests" class="dashboard-section">
+    <h2>My Supply Requests</h2>
+    <p class="section-note">Only Pending requests can be edited or deleted.</p>
+
+    <div class="card">
+        <h3 id="requestFormTitle">Create Supply Request</h3>
+
+        <form id="requestForm">
+            <input type="hidden" id="editRequestId">
+
+            <div class="form-group">
+                <label for="requestFarmerId">Farmer ID</label>
+                <input id="requestFarmerId" class="form-control" readonly>
+            </div>
+
+            <div class="form-group">
+                <label for="supplyName">Supply Name</label>
+                <input id="supplyName" class="form-control" maxlength="100" required>
+            </div>
+
+            <div class="form-group">
+                <label for="supplyQuantity">Quantity</label>
+                <input id="supplyQuantity" type="number" min="1" step="1"
+                       class="form-control" required>
+            </div>
+
+            <div class="form-group">
+                <label for="requestDescription">Description</label>
+                <textarea id="requestDescription" class="form-control"
+                          maxlength="500"></textarea>
+            </div>
+
+            <div class="form-actions">
+                <button id="saveRequestBtn" type="submit" class="btn btn-primary">
+                    Submit Request
+                </button>
+                <button id="cancelRequestBtn" type="button" class="btn btn-secondary">
+                    Cancel
+                </button>
+            </div>
+        </form>
+    </div>
+
+    <div class="card">
+        <div class="card-header">
+            <h3>Submitted Supply Requests</h3>
+            <button id="refreshRequestsBtn" type="button" class="btn btn-secondary">
+                Refresh
+            </button>
+        </div>
+
+        <div class="table-container">
+            <table class="data-table">
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Supply</th>
+                        <th>Quantity</th>
+                        <th>Description</th>
+                        <th>Status</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody id="requestTable">
+                    <tr><td colspan="6">Loading requests...</td></tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</section>
+
+<!-- FARMER ORDERS -->
+<section id="orders" class="dashboard-section">
+    <h2>Farmer Orders</h2>
+
+    <p class="section-note">
+        Select an available crop and enter a quantity.
+        Only Pending orders can be edited or deleted.
+    </p>
+
+    <div class="card">
+        <h3 id="orderFormTitle">Create Farmer Order</h3>
+
+        <form id="orderForm">
+            <input type="hidden" id="editOrderId">
+
+            <div class="form-group">
+                <label for="orderFarmerId">Farmer ID</label>
+                <input id="orderFarmerId" class="form-control" readonly>
+            </div>
+
+            <div class="form-group">
+                <label for="orderCrop">Select Crop Listing</label>
+                <select id="orderCrop" class="form-control" required>
+                    <option value="">Loading crops...</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="orderQuantity">Order Quantity</label>
+                <input id="orderQuantity" type="number" min="0.01" step="any"
+                       class="form-control" required>
+            </div>
+
+            <p id="orderEstimate" class="section-note">
+                Select a crop to calculate total amount.
+            </p>
+
+            <div class="form-actions">
+                <button id="saveOrderBtn" type="submit" class="btn btn-primary">
+                    Create Order
+                </button>
+                <button id="cancelOrderBtn" type="button" class="btn btn-secondary">
+                    Cancel
+                </button>
+            </div>
+        </form>
+    </div>
+
+    <div class="card">
+        <div class="card-header">
+            <h3>My Orders</h3>
+            <button id="refreshOrdersBtn" type="button" class="btn btn-secondary">
+                Refresh
+            </button>
+        </div>
+
+        <div class="table-container">
+            <table class="data-table">
+                <thead>
+                    <tr>
+                        <th>Order ID</th>
+                        <th>Crop</th>
+                        <th>Quantity</th>
+                        <th>Total (LKR)</th>
+                        <th>Status</th>
+                        <th>Date</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody id="orderTable">
+                    <tr><td colspan="7">Loading orders...</td></tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</section>
+
+<!-- PROFILE -->
+<section id="profile" class="dashboard-section">
+    <div class="profile-heading">
+        <h2>My Farmer Profile</h2>
+        <button id="refreshProfileBtn" type="button" class="btn btn-secondary">
+            Refresh Profile
+        </button>
+    </div>
+
+    <p class="section-note">
+        Profile information is retrieved securely from the Farmers API for your account.
+    </p>
+
+    <div class="card">
+        <h3>Personal Information</h3>
+
+        <div class="profile-grid">
+            <div class="profile-detail">
+                <small>Farmer ID</small>
+                <strong id="displayFarmerId">-</strong>
+            </div>
+            <div class="profile-detail">
+                <small>Full Name</small>
+                <strong id="displayFullName">Loading...</strong>
+            </div>
+            <div class="profile-detail">
+                <small>Email Address</small>
+                <strong id="displayEmail">Loading...</strong>
+            </div>
+            <div class="profile-detail">
+                <small>Phone Number</small>
+                <strong id="displayPhone">Loading...</strong>
+            </div>
+            <div class="profile-detail">
+                <small>Address</small>
+                <strong id="displayAddress">Loading...</strong>
+            </div>
+            <div class="profile-detail">
+                <small>Registration Date</small>
+                <strong id="displayRegisteredAt">Loading...</strong>
+            </div>
+        </div>
+    </div>
+
+    <div class="card">
+        <h3>Edit Farmer Profile</h3>
+
+        <form id="profileForm">
+            <div class="form-group">
+                <label for="profileFullName">Full Name</label>
+                <input id="profileFullName" class="form-control" maxlength="100" required>
+            </div>
+
+            <div class="form-group">
+                <label for="profileEmail">Email Address</label>
+                <input id="profileEmail" type="email" class="form-control" required>
+            </div>
+
+            <div class="form-group">
+                <label for="profilePhone">Phone Number</label>
+                <input id="profilePhone" type="tel" maxlength="20" class="form-control">
+            </div>
+
+            <div class="form-group">
+                <label for="profileAddress">Address</label>
+                <input id="profileAddress" maxlength="200" class="form-control">
+            </div>
+
+            <div class="form-actions">
+                <button id="saveProfileBtn" type="submit" class="btn btn-primary">
+                    Update Profile
+                </button>
+                <button id="cancelProfileBtn" type="button" class="btn btn-secondary">
+                    Reset Changes
+                </button>
+            </div>
+        </form>
+    </div>
+</section>
+
+</main>
+</div>
+
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+
+    const BASE_URL = "https://localhost:7054/api";
+    const CROP_URL = `${BASE_URL}/CropListings`;
+    const REQUEST_URL = `${BASE_URL}/SupplyRequests`;
+    const ORDER_URL = `${BASE_URL}/FarmerOrders`;
+    const FARMER_URL = `${BASE_URL}/Farmers`;
+    // The login page stores these values after a successful Farmer login.
+    const token = sessionStorage.getItem("farmerToken");
+    let signedInFarmer = null;
+    try {
+        signedInFarmer = JSON.parse(sessionStorage.getItem("farmer") || "null");
+    } catch {
+        signedInFarmer = null;
+    }
+
+    const FARMER_ID = Number(signedInFarmer?.farmerId);
+
+    if (!token || !Number.isSafeInteger(FARMER_ID) || FARMER_ID <= 0) {
+        window.location.replace("../login.html");
+        return;
+    }
+
+    // Expired tokens must be replaced by logging in again.
+    try {
+        const payload = JSON.parse(atob(token.split(".")[1].replace(/-/g, "+").replace(/_/g, "/")));
+        if ((payload.exp && payload.exp * 1000 <= Date.now()) ||
+            Number(payload.sub) !== FARMER_ID) {
+            sessionStorage.removeItem("farmerToken");
+            sessionStorage.removeItem("farmer");
+            window.location.replace("../login.html");
+            return;
+        }
+    } catch {
+        sessionStorage.removeItem("farmerToken");
+        sessionStorage.removeItem("farmer");
+        window.location.replace("../login.html");
+        return;
+    }
+
+    let crops = [];
+    let allCrops = [];
+    let requests = [];
+    let orders = [];
+    let farmerProfile = null;
+
+    const $ = id => document.getElementById(id);
+
+    function showSection(id) {
+        document.querySelectorAll(".dashboard-section").forEach(section => {
+            section.classList.toggle("active", section.id === id);
+        });
+
+        document.querySelectorAll("[data-section]").forEach(link => {
+            link.classList.toggle("active", link.dataset.section === id);
+        });
+
+        window.location.hash = id;
+    }
+
+    document.querySelectorAll("[data-section]").forEach(link => {
+        link.addEventListener("click", event => {
+            event.preventDefault();
+
+            if (link.dataset.section === "add-crop") {
+                resetCropForm();
+            }
+
+            showSection(link.dataset.section);
+        });
+    });
+
+    document.querySelectorAll("[data-open]").forEach(button => {
+        button.addEventListener("click", () => {
+            if (button.dataset.open === "add-crop") {
+                resetCropForm();
+            }
+
+            showSection(button.dataset.open);
+        });
+    });
+
+    function setStatus(message, type = "") {
+        const status = $("apiStatus");
+        status.textContent = message || "";
+        status.className = `api-status ${type}`;
+        status.hidden = !message || !message.trim();
+    }
+
+    async function apiRequest(url, options = {}) {
+        const response = await fetch(url, {
+            ...options,
+            headers: {
+                "Accept": "application/json",
+                "Authorization": `Bearer ${token}`,
+                ...(options.body ? {
+                    "Content-Type": "application/json"
+                } : {}),
+                ...(options.headers || {})
+            }
+        });
+
+        if (!response.ok) {
+            if (response.status === 401) {
+                sessionStorage.removeItem("farmerToken");
+                sessionStorage.removeItem("farmer");
+                window.location.replace("../login.html");
+                throw new Error("Session expired or unauthorized. Please log in again.");
+            }
+            let message = `HTTP ${response.status}: Request failed`;
+
+            try {
+                const error = await response.json();
+                message = error.message || error.title || JSON.stringify(error);
+            } catch {}
+
+            throw new Error(message);
+        }
+
+        if (response.status === 204) return null;
+
+        const text = await response.text();
+        return text ? JSON.parse(text) : null;
+    }
+
+    function addCell(row, value) {
+        const cell = document.createElement("td");
+        cell.textContent = value ?? "";
+        row.appendChild(cell);
+        return cell;
+    }
+
+    function emptyRow(tbody, columns, message) {
+        const row = document.createElement("tr");
+        addCell(row, message).colSpan = columns;
+        tbody.appendChild(row);
+    }
+
+    function actionButton(text, className, callback) {
+        const button = document.createElement("button");
+        button.type = "button";
+        button.textContent = text;
+        button.className = className;
+        button.addEventListener("click", callback);
+        return button;
+    }
+
+    function actionsCell(row, edit, remove) {
+        const cell = document.createElement("td");
+        cell.className = "table-actions";
+
+        cell.append(
+            actionButton("Edit", "btn btn-primary", edit),
+            actionButton("Delete", "btn-danger", remove)
+        );
+
+        row.appendChild(cell);
+    }
+
+    function money(value) {
+        return Number(value).toFixed(2);
+    }
+
+    function formatDate(value) {
+        if (!value) return "-";
+        const date = new Date(value);
+
+        return Number.isNaN(date.getTime())
+            ? String(value)
+            : date.toLocaleString();
+    }
+
+    /* CROP LISTINGS */
+
+    async function loadCrops() {
+        try {
+            const data = await apiRequest(CROP_URL);
+
+            if (!Array.isArray(data)) {
+                throw new Error("Invalid crop response.");
+            }
+
+            allCrops = data;
+            crops = data.filter(crop => Number(crop.farmerId) === FARMER_ID);
+
+            renderCrops();
+            populateOrderCrops();
+            return true;
+
+        } catch (error) {
+            console.error("Crop Load Error:", error);
+            setStatus("Could not load crops: " + error.message, "error");
+            return false;
+        }
+    }
+
+    function renderCrops() {
+        const tbody = $("cropTable");
+        tbody.replaceChildren();
+
+        crops.forEach(crop => {
+            const row = document.createElement("tr");
+
+            addCell(row, crop.cropListingId);
+            addCell(row, crop.cropName);
+            addCell(row, `${crop.quantity} ${crop.unit}`);
+            addCell(row, money(crop.pricePerUnit));
+            addCell(row, crop.isAvailable ? "Available" : "Unavailable");
+
+            actionsCell(
+                row,
+                () => editCrop(crop),
+                () => deleteCrop(crop)
+            );
+
+            tbody.appendChild(row);
+        });
+
+        if (!crops.length) {
+            emptyRow(tbody, 6, "No crop listings found.");
+        }
+
+        $("cropCount").textContent = crops.length;
+    }
+
+    function resetCropForm() {
+        $("cropForm").reset();
+        $("editCropId").value = "";
+        $("farmerId").value = FARMER_ID;
+        $("cropAvailable").value = "true";
+        $("cropFormTitle").textContent = "Add New Crop";
+        $("saveCropBtn").textContent = "Save Crop";
+    }
+
+    function editCrop(crop) {
+        $("editCropId").value = crop.cropListingId;
+        $("farmerId").value = crop.farmerId;
+        $("cropName").value = crop.cropName;
+        $("cropQuantity").value = crop.quantity;
+        $("cropPrice").value = crop.pricePerUnit;
+
+        const unitSelect = $("cropUnit");
+
+        if (![...unitSelect.options].some(option => option.value === crop.unit)) {
+            unitSelect.add(new Option(crop.unit, crop.unit));
+        }
+
+        unitSelect.value = crop.unit;
+        $("cropAvailable").value = String(crop.isAvailable);
+        $("cropFormTitle").textContent = "Edit Crop";
+        $("saveCropBtn").textContent = "Update Crop";
+
+        showSection("add-crop");
+    }
+
+    $("cropForm").addEventListener("submit", async event => {
+        event.preventDefault();
+
+        const id = $("editCropId").value;
+
+        const cropData = {
+            cropName: $("cropName").value.trim(),
+            quantity: Number($("cropQuantity").value),
+            pricePerUnit: Number($("cropPrice").value),
+            unit: $("cropUnit").value,
+            isAvailable: $("cropAvailable").value === "true"
+        };
+
+        if (
+            !cropData.cropName ||
+            cropData.cropName.length > 100 ||
+            !Number.isFinite(cropData.quantity) ||
+            cropData.quantity <= 0 ||
+            !Number.isFinite(cropData.pricePerUnit) ||
+            cropData.pricePerUnit <= 0
+        ) {
+            setStatus("Enter valid crop details.", "error");
+            return;
+        }
+
+        $("saveCropBtn").disabled = true;
+
+        try {
+            await apiRequest(id ? `${CROP_URL}/${id}` : CROP_URL, {
+                method: id ? "PUT" : "POST",
+                body: JSON.stringify(
+                    id ? cropData : { farmerId: FARMER_ID, ...cropData }
+                )
+            });
+
+            resetCropForm();
+            showSection("crops");
+
+            if (await loadCrops()) {
+                setStatus(
+                    id ? "Crop updated successfully!" : "Crop added successfully!",
+                    "success"
+                );
+            }
+
+        } catch (error) {
+            setStatus("Crop save failed: " + error.message, "error");
+        } finally {
+            $("saveCropBtn").disabled = false;
+        }
+    });
+
+    async function deleteCrop(crop) {
+        if (!confirm(`Permanently delete crop "${crop.cropName}"?`)) return;
+
+        try {
+            await apiRequest(`${CROP_URL}/${crop.cropListingId}`, {
+                method: "DELETE"
+            });
+
+            if (await loadCrops()) {
+                setStatus("Crop deleted successfully!", "success");
+            }
+
+        } catch (error) {
+            setStatus("Crop delete failed: " + error.message, "error");
+        }
+    }
+
+    /* SUPPLY REQUESTS */
+
+    async function loadRequests() {
+        try {
+            const data = await apiRequest(REQUEST_URL);
+
+            if (!Array.isArray(data)) {
+                throw new Error("Invalid Supply Requests response.");
+            }
+
+            requests = data.filter(
+                request => Number(request.farmerId) === FARMER_ID
+            );
+
+            renderRequests();
+            return true;
+
+        } catch (error) {
+            console.error("Supply Requests Error:", error);
+            setStatus(
+                "Could not load Supply Requests: " + error.message,
+                "error"
+            );
+            return false;
+        }
+    }
+
+    function renderRequests() {
+        const tbody = $("requestTable");
+        tbody.replaceChildren();
+
+        requests.forEach(request => {
+            const row = document.createElement("tr");
+
+            addCell(row, request.supplyRequestId);
+            addCell(row, request.supplyName);
+            addCell(row, request.quantity);
+            addCell(row, request.description);
+            addCell(row, request.status);
+
+            if (request.status === "Pending") {
+                actionsCell(
+                    row,
+                    () => editRequest(request),
+                    () => deleteRequest(request)
+                );
+            } else {
+                addCell(row, "Locked");
+            }
+
+            tbody.appendChild(row);
+        });
+
+        if (!requests.length) {
+            emptyRow(tbody, 6, "No supply requests found.");
+        }
+
+        $("requestCount").textContent = requests.length;
+    }
+
+    function resetRequestForm() {
+        $("requestForm").reset();
+        $("editRequestId").value = "";
+        $("requestFarmerId").value = FARMER_ID;
+        $("requestFormTitle").textContent = "Create Supply Request";
+        $("saveRequestBtn").textContent = "Submit Request";
+    }
+
+    function editRequest(request) {
+        if (request.status !== "Pending") {
+            setStatus("Only Pending requests can be edited.", "error");
+            return;
+        }
+
+        $("editRequestId").value = request.supplyRequestId;
+        $("requestFarmerId").value = request.farmerId;
+        $("supplyName").value = request.supplyName;
+        $("supplyQuantity").value = request.quantity;
+        $("requestDescription").value = request.description || "";
+        $("requestFormTitle").textContent = "Edit Supply Request";
+        $("saveRequestBtn").textContent = "Update Request";
+
+        showSection("requests");
+        $("supplyName").focus();
+    }
+
+    $("requestForm").addEventListener("submit", async event => {
+        event.preventDefault();
+
+        const id = $("editRequestId").value;
+
+        const requestData = {
+            supplyName: $("supplyName").value.trim(),
+            quantity: Number($("supplyQuantity").value),
+            description: $("requestDescription").value.trim()
+        };
+
+        if (
+            !requestData.supplyName ||
+            requestData.supplyName.length > 100 ||
+            !Number.isInteger(requestData.quantity) ||
+            requestData.quantity < 1 ||
+            requestData.description.length > 500
+        ) {
+            setStatus("Enter valid supply request details.", "error");
+            return;
+        }
+
+        $("saveRequestBtn").disabled = true;
+
+        try {
+            await apiRequest(
+                id ? `${REQUEST_URL}/${id}` : REQUEST_URL,
+                {
+                    method: id ? "PUT" : "POST",
+                    body: JSON.stringify(
+                        id ? requestData : {
+                            farmerId: FARMER_ID,
+                            ...requestData
+                        }
+                    )
+                }
+            );
+
+            resetRequestForm();
+
+            if (await loadRequests()) {
+                setStatus(
+                    id
+                        ? "Supply Request updated successfully!"
+                        : "Supply Request created successfully!",
+                    "success"
+                );
+            }
+
+        } catch (error) {
+            setStatus(
+                "Supply Request save failed: " + error.message,
+                "error"
+            );
+        } finally {
+            $("saveRequestBtn").disabled = false;
+        }
+    });
+
+    async function deleteRequest(request) {
+        if (request.status !== "Pending") {
+            setStatus("Only Pending requests can be deleted.", "error");
+            return;
+        }
+
+        if (!confirm(
+            `Permanently delete Supply Request #${request.supplyRequestId}?`
+        )) return;
+
+        try {
+            await apiRequest(
+                `${REQUEST_URL}/${request.supplyRequestId}`,
+                { method: "DELETE" }
+            );
+
+            if (await loadRequests()) {
+                setStatus("Supply Request deleted successfully!", "success");
+            }
+
+        } catch (error) {
+            setStatus(
+                "Supply Request delete failed: " + error.message,
+                "error"
+            );
+        }
+    }
+
+    $("cancelRequestBtn").addEventListener("click", resetRequestForm);
+
+    $("refreshRequestsBtn").addEventListener("click", async () => {
+        if (await loadRequests()) {
+            setStatus("Supply Requests refreshed.", "success");
+        }
+    });
+
+    /* FARMER ORDERS */
+
+    function cropById(id) {
+        return allCrops.find(
+            crop => Number(crop.cropListingId) === Number(id)
+        );
+    }
+
+    function populateOrderCrops(selectedId = "") {
+        const select = $("orderCrop");
+        const previous = selectedId || select.value;
+
+        select.replaceChildren();
+        select.add(new Option("Select an available crop", ""));
+
+        allCrops
+            .filter(crop => crop.isAvailable)
+            .forEach(crop => {
+                select.add(new Option(
+                    `${crop.cropName} (ID ${crop.cropListingId}) - ${crop.quantity} ${crop.unit} available`,
+                    String(crop.cropListingId)
+                ));
+            });
+
+        if ([...select.options].some(
+            option => option.value === String(previous)
+        )) {
+            select.value = String(previous);
+        }
+
+        updateOrderEstimate();
+    }
+
+    function updateOrderEstimate() {
+        const crop = cropById($("orderCrop").value);
+        const quantity = Number($("orderQuantity").value);
+
+        if (!crop) {
+            $("orderEstimate").textContent =
+                "Select a crop to calculate total amount.";
+            return;
+        }
+
+        const total = quantity > 0
+            ? quantity * Number(crop.pricePerUnit)
+            : 0;
+
+        $("orderEstimate").textContent =
+            `Price: LKR ${money(crop.pricePerUnit)} / ${crop.unit} | ` +
+            `Listed quantity: ${crop.quantity} ${crop.unit} | ` +
+            `Estimated total: LKR ${money(total)}`;
+    }
+
+    async function loadOrders() {
+        try {
+            const data = await apiRequest(ORDER_URL);
+
+            if (!Array.isArray(data)) {
+                throw new Error("Invalid Farmer Orders response.");
+            }
+
+            orders = data.filter(
+                order => Number(order.farmerId) === FARMER_ID
+            );
+
+            renderOrders();
+            return true;
+
+        } catch (error) {
+            console.error("Farmer Orders Error:", error);
+            setStatus(
+                "Could not load Farmer Orders: " + error.message,
+                "error"
+            );
+            return false;
+        }
+    }
+
+    function renderOrders() {
+        const tbody = $("orderTable");
+        tbody.replaceChildren();
+
+        orders.forEach(order => {
+            const row = document.createElement("tr");
+            const crop = cropById(order.cropListingId);
+
+            addCell(row, order.farmerOrderId);
+            addCell(
+                row,
+                crop
+                    ? `${crop.cropName} (ID ${order.cropListingId})`
+                    : `Crop ID ${order.cropListingId}`
+            );
+            addCell(row, order.quantity);
+            addCell(row, money(order.totalAmount));
+            addCell(row, order.status);
+            addCell(row, formatDate(order.orderDate));
+
+            if (order.status === "Pending") {
+                actionsCell(
+                    row,
+                    () => editOrder(order),
+                    () => deleteOrder(order)
+                );
+            } else {
+                addCell(row, "Locked");
+            }
+
+            tbody.appendChild(row);
+        });
+
+        if (!orders.length) {
+            emptyRow(tbody, 7, "No Farmer Orders found.");
+        }
+
+        $("orderCount").textContent = orders.length;
+    }
+
+    function resetOrderForm() {
+        $("orderForm").reset();
+        $("editOrderId").value = "";
+        $("orderFarmerId").value = FARMER_ID;
+        $("orderCrop").disabled = false;
+        $("orderFormTitle").textContent = "Create Farmer Order";
+        $("saveOrderBtn").textContent = "Create Order";
+        populateOrderCrops();
+    }
+
+    function editOrder(order) {
+        if (order.status !== "Pending") return;
+
+        const crop = cropById(order.cropListingId);
+
+        if (!crop || !crop.isAvailable) {
+            setStatus(
+                "This order's crop is not available for editing.",
+                "error"
+            );
+            return;
+        }
+
+        $("editOrderId").value = order.farmerOrderId;
+        populateOrderCrops(order.cropListingId);
+        $("orderCrop").value = String(order.cropListingId);
+        $("orderCrop").disabled = true;
+        $("orderQuantity").value = order.quantity;
+        $("orderFormTitle").textContent =
+            `Edit Farmer Order #${order.farmerOrderId}`;
+        $("saveOrderBtn").textContent = "Update Order";
+
+        updateOrderEstimate();
+        showSection("orders");
+        $("orderQuantity").focus();
+    }
+
+    $("orderCrop").addEventListener("change", updateOrderEstimate);
+    $("orderQuantity").addEventListener("input", updateOrderEstimate);
+    $("cancelOrderBtn").addEventListener("click", resetOrderForm);
+
+    $("refreshOrdersBtn").addEventListener("click", async () => {
+        await loadCrops();
+
+        if (await loadOrders()) {
+            setStatus("Farmer Orders refreshed.", "success");
+        }
+    });
+
+    $("orderForm").addEventListener("submit", async event => {
+        event.preventDefault();
+
+        const id = $("editOrderId").value;
+        const cropId = Number($("orderCrop").value);
+        const quantity = Number($("orderQuantity").value);
+        const crop = cropById(cropId);
+
+        if (
+            !crop ||
+            !crop.isAvailable ||
+            !Number.isFinite(quantity) ||
+            quantity <= 0 ||
+            quantity > Number(crop.quantity)
+        ) {
+            setStatus(
+                "Select an available crop and enter a valid quantity.",
+                "error"
+            );
+            return;
+        }
+
+        $("saveOrderBtn").disabled = true;
+
+        try {
+            if (id) {
+                await apiRequest(`${ORDER_URL}/${id}`, {
+                    method: "PUT",
+                    body: JSON.stringify({ quantity })
+                });
+            } else {
+                await apiRequest(ORDER_URL, {
+                    method: "POST",
+                    body: JSON.stringify({
+                        farmerId: FARMER_ID,
+                        cropListingId: cropId,
+                        quantity
+                    })
+                });
+            }
+
+            resetOrderForm();
+
+            if (await loadOrders()) {
+                setStatus(
+                    id
+                        ? "Farmer Order updated successfully!"
+                        : "Farmer Order created successfully!",
+                    "success"
+                );
+            }
+
+        } catch (error) {
+            setStatus(
+                "Farmer Order save failed: " + error.message,
+                "error"
+            );
+        } finally {
+            $("saveOrderBtn").disabled = false;
+        }
+    });
+
+    async function deleteOrder(order) {
+        if (order.status !== "Pending") {
+            setStatus("Only Pending orders can be deleted.", "error");
+            return;
+        }
+
+        if (!confirm(
+            `Permanently delete Farmer Order #${order.farmerOrderId}?`
+        )) return;
+
+        try {
+            await apiRequest(
+                `${ORDER_URL}/${order.farmerOrderId}`,
+                { method: "DELETE" }
+            );
+
+            if (await loadOrders()) {
+                setStatus("Farmer Order deleted successfully!", "success");
+            }
+
+        } catch (error) {
+            setStatus(
+                "Farmer Order delete failed: " + error.message,
+                "error"
+            );
+        }
+    }
+
+    /* FARMER PROFILE */
+
+    async function loadProfile() {
+        try {
+            const farmer = await apiRequest(
+                `${FARMER_URL}/${FARMER_ID}`
+            );
+
+            if (!farmer || !farmer.farmerId) {
+                throw new Error("Invalid Farmer Profile response.");
+            }
+
+            farmerProfile = farmer;
+            renderProfile();
+            fillProfileForm();
+            return true;
+
+        } catch (error) {
+            console.error("Farmer Profile Load Error:", error);
+            farmerProfile = null;
+
+            $("displayFullName").textContent = "Unable to load";
+            $("displayEmail").textContent = "-";
+            $("displayPhone").textContent = "-";
+            $("displayAddress").textContent = "-";
+            $("displayRegisteredAt").textContent = "-";
+            $("saveProfileBtn").disabled = true;
+
+            setStatus(
+                "Could not load Farmer Profile: " + error.message,
+                "error"
+            );
+            return false;
+        }
+    }
+
+    function renderProfile() {
+        if (!farmerProfile) return;
+
+        $("displayFarmerId").textContent = farmerProfile.farmerId;
+        $("displayFullName").textContent = farmerProfile.fullName || "-";
+        $("displayEmail").textContent = farmerProfile.email || "-";
+        $("displayPhone").textContent = farmerProfile.phoneNumber || "-";
+        $("displayAddress").textContent = farmerProfile.address || "-";
+        $("displayRegisteredAt").textContent =
+            formatDate(farmerProfile.registeredAt);
+
+        $("welcomeTitle").textContent =
+            `Welcome, ${farmerProfile.fullName || "Farmer"}! 🌾`;
+    }
+
+    function fillProfileForm() {
+        if (!farmerProfile) return;
+
+        $("profileFullName").value = farmerProfile.fullName || "";
+        $("profileEmail").value = farmerProfile.email || "";
+        $("profilePhone").value = farmerProfile.phoneNumber || "";
+        $("profileAddress").value = farmerProfile.address || "";
+        $("saveProfileBtn").disabled = false;
+    }
+
+    $("profileForm").addEventListener("submit", async event => {
+        event.preventDefault();
+
+        if (!farmerProfile) {
+            setStatus(
+                "Load the Farmer Profile before updating.",
+                "error"
+            );
+            return;
+        }
+
+        const profileData = {
+            fullName: $("profileFullName").value.trim(),
+            email: $("profileEmail").value.trim(),
+            phoneNumber: $("profilePhone").value.trim(),
+            address: $("profileAddress").value.trim()
+        };
+
+        if (
+            !profileData.fullName ||
+            profileData.fullName.length > 100 ||
+            !profileData.email ||
+            profileData.phoneNumber.length > 20 ||
+            profileData.address.length > 200
+        ) {
+            setStatus("Please enter valid profile details.", "error");
+            return;
+        }
+
+        $("saveProfileBtn").disabled = true;
+
+        try {
+            const updatedFarmer = await apiRequest(
+                `${FARMER_URL}/${FARMER_ID}`,
+                {
+                    method: "PUT",
+                    body: JSON.stringify(profileData)
+                }
+            );
+
+            if (updatedFarmer && updatedFarmer.farmerId) {
+                farmerProfile = updatedFarmer;
+                renderProfile();
+                fillProfileForm();
+            }
+
+            if (await loadProfile()) {
+                setStatus(
+                    "Farmer Profile updated successfully!",
+                    "success"
+                );
+            }
+
+        } catch (error) {
+            console.error("Profile Update Error:", error);
+            setStatus(
+                "Farmer Profile update failed: " + error.message,
+                "error"
+            );
+        } finally {
+            if (farmerProfile) {
+                $("saveProfileBtn").disabled = false;
+            }
+        }
+    });
+
+    $("cancelProfileBtn").addEventListener("click", () => {
+        fillProfileForm();
+        setStatus("Profile changes reset.", "success");
+    });
+
+    $("refreshProfileBtn").addEventListener("click", async () => {
+        if (await loadProfile()) {
+            setStatus(
+                "Farmer Profile refreshed successfully!",
+                "success"
+            );
+        }
+    });
+
+    /* INITIALIZE DASHBOARD */
+
+    // Display the current account ID immediately, before API requests finish.
+    $("displayFarmerId").textContent = FARMER_ID;
+    $("farmerId").value = FARMER_ID;
+    $("requestFarmerId").value = FARMER_ID;
+    $("orderFarmerId").value = FARMER_ID;
+
+    document.querySelector('a[href="../login.html"]')?.addEventListener("click", () => {
+        sessionStorage.removeItem("farmerToken");
+        sessionStorage.removeItem("farmer");
+    });
+
+    resetCropForm();
+    resetRequestForm();
+    resetOrderForm();
+
+    const validSections = [
+        "overview",
+        "crops",
+        "add-crop",
+        "requests",
+        "orders",
+        "profile"
+    ];
+
+    const initialSection = window.location.hash.replace("#", "");
+
+    if (validSections.includes(initialSection)) {
+        showSection(initialSection);
+    }
+
+    async function initializeDashboard() {
+        const cropOK = await loadCrops();
+        const requestOK = await loadRequests();
+        const orderOK = await loadOrders();
+        const profileOK = await loadProfile();
+
+        if (cropOK && requestOK && orderOK && profileOK) {
+            setStatus("", "success");
+        }
+    }
+
+    initializeDashboard();
+
+});
+</script>
+
+</body>
+</html>

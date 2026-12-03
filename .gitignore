@@ -1,0 +1,21 @@
+# .NET build files
+**/bin/
+**/obj/
+
+# Visual Studio files
+.vs/
+.vscode/
+*.user
+*.suo
+
+# Database and private configuration
+**/appsettings.json
+**/appsettings.Development.json
+**/appsettings.Local.json
+**/.env
+**/.env.*
+**/secrets.json
+
+# Temporary files
+*.log
+*.tmp

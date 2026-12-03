@@ -1,0 +1,1619 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Officer Dashboard | AgriConnect</title>
+
+<style>
+:root {
+    --green-dark: #173f2b;
+    --green: #2d7049;
+    --green-light: #e8f4e9;
+    --background: #f5f8f4;
+    --white: #ffffff;
+    --text: #24372b;
+    --muted: #718076;
+    --border: #e2eae2;
+    --shadow: 0 8px 30px rgba(29, 76, 45, 0.06);
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: "Segoe UI", Arial, sans-serif;
+    background: var(--background);
+    color: var(--text);
+}
+
+button, input, select, textarea {
+    font: inherit;
+}
+
+button {
+    cursor: pointer;
+}
+
+.sidebar {
+    position: fixed;
+    left: 0;
+    top: 0;
+    width: 255px;
+    height: 100vh;
+    background: var(--green-dark);
+    color: white;
+    padding: 28px 18px;
+    overflow-y: auto;
+    z-index: 10;
+}
+
+.logo {
+    font-size: 26px;
+    font-weight: 800;
+    margin: 0 12px 8px;
+}
+
+.logo span {
+    color: #a7dcaa;
+}
+
+.sidebar-subtitle {
+    color: #bad0bf;
+    font-size: 12px;
+    margin: 0 12px 35px;
+}
+
+.nav-link {
+    display: block;
+    width: 100%;
+    padding: 15px 16px;
+    margin-bottom: 8px;
+    border: none;
+    border-radius: 13px;
+    background: transparent;
+    color: #d8e7db;
+    text-align: left;
+    text-decoration: none;
+    font-size: 14px;
+    transition: 0.25s;
+}
+
+.nav-link:hover,
+.nav-link.active {
+    background: #356c4b;
+    color: white;
+}
+
+.sidebar-footer {
+    margin-top: 45px;
+    padding: 18px 12px;
+    border-top: 1px solid #426b50;
+    color: #bdd2c1;
+    font-size: 12px;
+}
+
+.main {
+    margin-left: 255px;
+    padding: 34px 42px;
+    min-height: 100vh;
+}
+
+.dashboard-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    margin-bottom: 28px;
+}
+
+.dashboard-header h1 {
+    margin: 0 0 7px;
+    font-size: 29px;
+    color: var(--green-dark);
+}
+
+.dashboard-header p {
+    margin: 0;
+    color: var(--muted);
+    font-size: 14px;
+}
+
+.aesthetic-home-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 12px 22px;
+    background: #eaf5e8;
+    color: #245c36;
+    border: 1px solid #c9e4c6;
+    border-radius: 50px;
+    font-size: 14px;
+    font-weight: 600;
+    text-decoration: none;
+    transition: 0.3s;
+    white-space: nowrap;
+}
+
+.aesthetic-home-btn:hover {
+    background: #245c36;
+    color: white;
+    transform: translateY(-3px);
+    box-shadow: 0 8px 20px rgba(36,92,54,0.18);
+}
+
+.hero {
+    min-height: 235px;
+    padding: 38px;
+    display: flex;
+    align-items: center;
+    border-radius: 22px;
+    color: white;
+    background:
+        linear-gradient(90deg,
+            rgba(15,55,30,0.91),
+            rgba(15,55,30,0.30)),
+        url("../images/greenhouse.webp")
+        center/cover no-repeat;
+    margin-bottom: 30px;
+}
+
+.hero-content {
+    max-width: 540px;
+}
+
+.hero h2 {
+    font-size: 29px;
+    margin: 0 0 12px;
+}
+
+.hero p {
+    line-height: 1.7;
+    color: #e3f0e5;
+    font-size: 14px;
+}
+
+.hero button {
+    margin-top: 12px;
+    background: white;
+    color: var(--green-dark);
+    border: none;
+    border-radius: 30px;
+    padding: 12px 22px;
+    font-weight: 700;
+}
+
+.section-title {
+    font-size: 21px;
+    color: var(--green-dark);
+    margin: 25px 0 18px;
+}
+
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 18px;
+}
+
+.stat-card,
+.panel,
+.action-card {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 19px;
+    box-shadow: var(--shadow);
+}
+
+.stat-card {
+    padding: 24px;
+}
+
+.stat-icon {
+    font-size: 28px;
+    margin-bottom: 14px;
+}
+
+.stat-card h3 {
+    font-size: 29px;
+    margin: 0 0 8px;
+    color: var(--green-dark);
+}
+
+.stat-card p {
+    margin: 0;
+    font-size: 13px;
+    color: var(--muted);
+}
+
+.action-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+}
+
+.action-card {
+    padding: 24px;
+    transition: 0.25s;
+}
+
+.action-card:hover {
+    transform: translateY(-4px);
+}
+
+.action-card .icon {
+    font-size: 31px;
+}
+
+.action-card h3 {
+    font-size: 17px;
+    margin-bottom: 9px;
+}
+
+.action-card p {
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+.panel {
+    padding: 27px;
+    margin-bottom: 22px;
+}
+
+.panel-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    margin-bottom: 20px;
+}
+
+.panel-header h2 {
+    margin: 0;
+    font-size: 21px;
+    color: var(--green-dark);
+}
+
+.page-section {
+    display: none;
+}
+
+.page-section.active {
+    display: block;
+}
+
+.form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 18px;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.form-group.full {
+    grid-column: 1 / -1;
+}
+
+.form-group label {
+    font-size: 13px;
+    font-weight: 600;
+    color: #385541;
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+    width: 100%;
+    padding: 12px 14px;
+    border: 1px solid #d9e5d9;
+    border-radius: 11px;
+    outline: none;
+    background: #fbfdfb;
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+    border-color: #5eaa75;
+    box-shadow: 0 0 0 3px #e5f3e7;
+}
+
+.form-group textarea {
+    min-height: 95px;
+    resize: vertical;
+}
+
+.btn {
+    border: none;
+    border-radius: 11px;
+    padding: 11px 18px;
+    font-weight: 600;
+    font-size: 13px;
+    transition: 0.2s;
+}
+
+.btn-primary {
+    background: var(--green);
+    color: white;
+}
+
+.btn-primary:hover {
+    background: var(--green-dark);
+}
+
+.btn-secondary {
+    background: #e8f2e9;
+    color: var(--green-dark);
+}
+
+.btn-danger {
+    background: #fde8e8;
+    color: #a32d2d;
+}
+
+.btn-small {
+    padding: 8px 12px;
+    font-size: 12px;
+}
+
+.button-row {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-top: 20px;
+}
+
+.table-wrapper {
+    width: 100%;
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 650px;
+}
+
+th, td {
+    text-align: left;
+    padding: 15px 12px;
+    border-bottom: 1px solid var(--border);
+    font-size: 13px;
+    vertical-align: middle;
+}
+
+th {
+    background: #f4f9f4;
+    color: #42634b;
+    font-weight: 700;
+}
+
+td {
+    color: #42564a;
+}
+
+.table-actions {
+    display: flex;
+    gap: 7px;
+}
+
+.status-badge {
+    display: inline-block;
+    border-radius: 30px;
+    padding: 6px 11px;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.status-pending {
+    background: #fff2d8;
+    color: #9c6b00;
+}
+
+.status-approved {
+    background: #e0f5e4;
+    color: #26743b;
+}
+
+.status-rejected {
+    background: #fde7e7;
+    color: #a33131;
+}
+
+.message {
+    display: none;
+    padding: 14px 17px;
+    border-radius: 12px;
+    margin-bottom: 20px;
+    font-size: 13px;
+}
+
+.message.success {
+    display: block;
+    background: #e5f5e7;
+    color: #25653a;
+}
+
+.message.error {
+    display: block;
+    background: #fdeaea;
+    color: #a33131;
+}
+
+.message.info {
+    display: block;
+    background: #e8f1fb;
+    color: #2d5d8a;
+}
+
+.empty-state {
+    padding: 25px;
+    text-align: center;
+    color: var(--muted);
+    font-size: 14px;
+}
+
+.muted {
+    color: var(--muted);
+    font-size: 13px;
+}
+
+@media(max-width: 1100px) {
+    .stats-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .action-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media(max-width: 768px) {
+    .sidebar {
+        position: relative;
+        width: 100%;
+        height: auto;
+    }
+
+    .main {
+        margin-left: 0;
+        padding: 22px;
+    }
+
+    .stats-grid,
+    .action-grid,
+    .form-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .dashboard-header {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .hero {
+        padding: 25px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<aside class="sidebar">
+    <div class="logo">🌿 Agri<span>Connect</span></div>
+    <p class="sidebar-subtitle">Agricultural Officer Portal</p>
+
+    <nav>
+        <button class="nav-link active"
+            data-section="overview">
+            🏡 Dashboard
+        </button>
+
+        <button class="nav-link"
+            data-section="supplyReviews">
+            📋 Supply Request Reviews
+        </button>
+
+        <button class="nav-link"
+            data-section="quotationReviews">
+            📑 Quotation Reviews
+        </button>
+
+        <button class="nav-link"
+            data-section="activityLogs">
+            🕒 Activity Logs
+        </button>
+
+        <button class="nav-link"
+            data-section="profile">
+            👤 My Profile
+        </button>
+    </nav>
+
+    <div class="sidebar-footer">
+        Supporting farmers and sustainable agriculture.
+    </div>
+</aside>
+
+<main class="main">
+
+    <div class="dashboard-header">
+        <div>
+            <h1>Officer Dashboard</h1>
+            <p>Review agricultural requests and manage officer activities</p>
+        </div>
+
+        <a href="../index.html" class="aesthetic-home-btn">
+            <span>⌂</span>
+            <span>Home</span>
+            <span>↗</span>
+        </a>
+    </div>
+
+    <div id="globalMessage" class="message"
+         role="status" aria-live="polite"></div>
+
+    <!-- DASHBOARD OVERVIEW -->
+    <section id="overview" class="page-section active">
+
+        <div class="hero">
+            <div class="hero-content">
+                <h2>Welcome to AgriConnect 🌱</h2>
+                <p>
+                    Support farmers, review supply requests,
+                    evaluate quotations and help build a
+                    sustainable agricultural community.
+                </p>
+
+                <button onclick="showSection('supplyReviews')">
+                    Review Supply Requests →
+                </button>
+            </div>
+        </div>
+
+        <h2 class="section-title">Officer Overview</h2>
+
+        <div class="stats-grid">
+            <div class="stat-card">
+                <div class="stat-icon">📋</div>
+                <h3 id="totalSupplyReviews">—</h3>
+                <p>Supply Reviews</p>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon">📑</div>
+                <h3 id="totalQuotationReviews">—</h3>
+                <p>Quotation Reviews</p>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon">⏳</div>
+                <h3 id="pendingReviews">—</h3>
+                <p>Pending Reviews</p>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon">🕒</div>
+                <h3 id="totalActivityLogs">—</h3>
+                <p>Activity Logs</p>
+            </div>
+        </div>
+
+        <h2 class="section-title">Quick Actions</h2>
+
+        <div class="action-grid">
+            <div class="action-card">
+                <div class="icon">📋</div>
+                <h3>Supply Reviews</h3>
+                <p>Review farmers' supply requests.</p>
+                <button class="btn btn-primary"
+                    onclick="showSection('supplyReviews')">
+                    Open Reviews
+                </button>
+            </div>
+
+            <div class="action-card">
+                <div class="icon">📑</div>
+                <h3>Quotation Reviews</h3>
+                <p>Manage quotation approval decisions.</p>
+                <button class="btn btn-primary"
+                    onclick="showSection('quotationReviews')">
+                    Open Quotations
+                </button>
+            </div>
+
+            <div class="action-card">
+                <div class="icon">👤</div>
+                <h3>Officer Profile</h3>
+                <p>View and update officer information.</p>
+                <button class="btn btn-primary"
+                    onclick="showSection('profile')">
+                    My Profile
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- SUPPLY REQUEST REVIEWS -->
+    <section id="supplyReviews" class="page-section">
+
+        <div class="panel">
+            <div class="panel-header">
+                <h2>Supply Request Review</h2>
+                <button class="btn btn-secondary"
+                    onclick="loadSupplyReviews()">
+                    ↻ Refresh
+                </button>
+            </div>
+
+            <form id="supplyReviewForm">
+                <input type="hidden" id="supplyReviewId">
+
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label>Supply Request ID</label>
+                        <input type="number"
+                            id="supplyRequestId"
+                            min="1" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Officer ID</label>
+                        <input type="number"
+                            id="supplyOfficerId"
+                            min="1" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Status</label>
+                        <select id="supplyStatus" required>
+                            <option value="Pending">Pending</option>
+                            <option value="Approved">Approved</option>
+                            <option value="Rejected">Rejected</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group full">
+                        <label>Remarks</label>
+                        <textarea id="supplyRemarks"
+                            maxlength="500"
+                            placeholder="Enter review remarks"></textarea>
+                    </div>
+                </div>
+
+                <div class="button-row">
+                    <button type="submit"
+                        class="btn btn-primary">
+                        Save Review
+                    </button>
+
+                    <button type="button"
+                        class="btn btn-secondary"
+                        onclick="resetSupplyForm()">
+                        Clear
+                    </button>
+                </div>
+            </form>
+        </div>
+
+        <div class="panel">
+            <div class="panel-header">
+                <h2>All Supply Reviews</h2>
+            </div>
+
+            <div class="table-wrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Review ID</th>
+                            <th>Request ID</th>
+                            <th>Officer ID</th>
+                            <th>Status</th>
+                            <th>Remarks</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="supplyReviewTable">
+                        <tr>
+                            <td colspan="6">Loading...</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </section>
+
+    <!-- QUOTATION REVIEWS -->
+    <section id="quotationReviews" class="page-section">
+
+        <div class="panel">
+            <div class="panel-header">
+                <h2>Quotation Review</h2>
+                <button class="btn btn-secondary"
+                    onclick="loadQuotationReviews()">
+                    ↻ Refresh
+                </button>
+            </div>
+
+            <form id="quotationReviewForm">
+                <input type="hidden" id="quotationReviewId">
+
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label>Quotation ID</label>
+                        <input type="number"
+                            id="quotationId"
+                            min="1" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Officer ID</label>
+                        <input type="number"
+                            id="quotationOfficerId"
+                            min="1" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Status</label>
+                        <select id="quotationStatus" required>
+                            <option value="Pending">Pending</option>
+                            <option value="Approved">Approved</option>
+                            <option value="Rejected">Rejected</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group full">
+                        <label>Remarks</label>
+                        <textarea id="quotationRemarks"
+                            maxlength="500"
+                            placeholder="Enter quotation remarks"></textarea>
+                    </div>
+                </div>
+
+                <div class="button-row">
+                    <button type="submit"
+                        class="btn btn-primary">
+                        Save Review
+                    </button>
+
+                    <button type="button"
+                        class="btn btn-secondary"
+                        onclick="resetQuotationForm()">
+                        Clear
+                    </button>
+                </div>
+            </form>
+        </div>
+
+        <div class="panel">
+            <h2>All Quotation Reviews</h2>
+
+            <div class="table-wrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Review ID</th>
+                            <th>Quotation ID</th>
+                            <th>Officer ID</th>
+                            <th>Status</th>
+                            <th>Remarks</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="quotationReviewTable">
+                        <tr>
+                            <td colspan="6">Loading...</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </section>
+
+    <!-- ACTIVITY LOGS -->
+    <section id="activityLogs" class="page-section">
+
+        <div class="panel">
+            <div class="panel-header">
+                <h2>Add Officer Activity</h2>
+                <button class="btn btn-secondary"
+                    onclick="loadActivityLogs()">
+                    ↻ Refresh
+                </button>
+            </div>
+
+            <form id="activityLogForm">
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label>Officer ID</label>
+                        <input type="number"
+                            id="logOfficerId"
+                            min="1" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Action</label>
+                        <input type="text"
+                            id="logAction"
+                            maxlength="100"
+                            required>
+                    </div>
+
+                    <div class="form-group full">
+                        <label>Description</label>
+                        <textarea id="logDescription"
+                            maxlength="500"></textarea>
+                    </div>
+                </div>
+
+                <div class="button-row">
+                    <button type="submit"
+                        class="btn btn-primary">
+                        Add Activity
+                    </button>
+                </div>
+            </form>
+        </div>
+
+        <div class="panel">
+            <h2>Officer Activity History</h2>
+
+            <div class="table-wrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Log ID</th>
+                            <th>Officer ID</th>
+                            <th>Action</th>
+                            <th>Description</th>
+                            <th>Date</th>
+                        </tr>
+                    </thead>
+                    <tbody id="activityLogTable">
+                        <tr>
+                            <td colspan="5">Loading...</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </section>
+
+    <!-- OFFICER PROFILE -->
+    <section id="profile" class="page-section">
+
+        <div class="panel">
+            <div class="panel-header">
+                <h2>Officer Profile</h2>
+                <button class="btn btn-secondary"
+                    onclick="loadOfficerProfile()">
+                    ↻ Load Profile
+                </button>
+            </div>
+
+            <p class="muted">
+                Enter an existing Officer ID to update a profile.
+                Leave it empty to create a new officer.
+            </p>
+
+            <form id="officerProfileForm">
+                <div class="form-grid">
+
+                    <div class="form-group">
+                        <label>Officer ID (optional)</label>
+                        <input type="number"
+                            id="profileOfficerId"
+                            min="1"
+                            placeholder="Existing Officer ID">
+                    </div>
+
+                    <div class="form-group">
+                        <label>Full Name</label>
+                        <input type="text"
+                            id="profileFullName"
+                            maxlength="100" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Email</label>
+                        <input type="email"
+                            id="profileEmail"
+                            maxlength="150" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Phone Number</label>
+                        <input type="text"
+                            id="profilePhone"
+                            maxlength="20">
+                    </div>
+
+                    <div class="form-group">
+                        <label>Department</label>
+                        <input type="text"
+                            id="profileDepartment"
+                            maxlength="100" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Account Status</label>
+                        <select id="profileIsActive">
+                            <option value="true">Active</option>
+                            <option value="false">Inactive</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="button-row">
+                    <button type="submit"
+                        class="btn btn-primary">
+                        Save Officer
+                    </button>
+
+                    <button type="button"
+                        class="btn btn-secondary"
+                        onclick="loadOfficerProfile()">
+                        Load by ID
+                    </button>
+
+                    <button type="reset"
+                        class="btn btn-secondary">
+                        Clear
+                    </button>
+                </div>
+            </form>
+        </div>
+    </section>
+
+</main>
+
+<script>
+const API_BASE = "https://localhost:7259/api";
+
+let supplyReviews = [];
+let quotationReviews = [];
+let activityLogs = [];
+
+// NAVIGATION
+function showSection(sectionId) {
+    document.querySelectorAll(".page-section")
+        .forEach(section => {
+            section.classList.remove("active");
+        });
+
+    document.getElementById(sectionId)
+        .classList.add("active");
+
+    document.querySelectorAll(".nav-link")
+        .forEach(link => {
+            link.classList.toggle(
+                "active",
+                link.dataset.section === sectionId
+            );
+        });
+
+    clearMessage();
+
+    if (sectionId === "supplyReviews") {
+        loadSupplyReviews();
+    }
+
+    if (sectionId === "quotationReviews") {
+        loadQuotationReviews();
+    }
+
+    if (sectionId === "activityLogs") {
+        loadActivityLogs();
+    }
+
+    if (sectionId === "overview") {
+        loadDashboardStats();
+    }
+
+    window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+document.querySelectorAll(".nav-link")
+    .forEach(link => {
+        link.addEventListener("click", () => {
+            showSection(link.dataset.section);
+        });
+    });
+
+// MESSAGES
+function showMessage(message, type = "info") {
+    const element = document.getElementById("globalMessage");
+
+    element.textContent = message;
+    element.className = "message " + type;
+}
+
+function clearMessage() {
+    const element = document.getElementById("globalMessage");
+
+    element.textContent = "";
+    element.className = "message";
+}
+
+// API HELPER
+async function apiRequest(endpoint, options = {}) {
+    let response;
+
+    try {
+        response = await fetch(API_BASE + endpoint, {
+            ...options,
+            headers: {
+                "Content-Type": "application/json",
+                ...(options.headers || {})
+            }
+        });
+    } catch (error) {
+        throw new Error(
+            "Cannot connect to Officer API. Check that " +
+            "the API is running and CORS is configured."
+        );
+    }
+
+    if (!response.ok) {
+        let errorMessage = "Request failed: HTTP " + response.status;
+
+        try {
+            const errorData = await response.json();
+
+            errorMessage =
+                errorData.message ||
+                errorData.title ||
+                errorMessage;
+        } catch {}
+
+        throw new Error(errorMessage);
+    }
+
+    if (response.status === 204) {
+        return null;
+    }
+
+    const text = await response.text();
+
+    return text ? JSON.parse(text) : null;
+}
+
+// SAFE HTML OUTPUT
+function escapeHtml(value) {
+    return String(value ?? "")
+        .replaceAll("&", "&amp;")
+        .replaceAll("<", "&lt;")
+        .replaceAll(">", "&gt;")
+        .replaceAll('"', "&quot;")
+        .replaceAll("'", "&#039;");
+}
+
+function statusHtml(status) {
+    const value = String(status || "Pending");
+
+    const cssClass =
+        value === "Approved" ? "status-approved" :
+        value === "Rejected" ? "status-rejected" :
+        "status-pending";
+
+    return `<span class="status-badge ${cssClass}">
+        ${escapeHtml(value)}
+    </span>`;
+}
+
+// DASHBOARD STATISTICS
+async function loadDashboardStats() {
+    const targets = [
+        "totalSupplyReviews",
+        "totalQuotationReviews",
+        "pendingReviews",
+        "totalActivityLogs"
+    ];
+
+    targets.forEach(id => {
+        document.getElementById(id).textContent = "—";
+    });
+
+    const results = await Promise.allSettled([
+        apiRequest("/SupplyRequestReviews"),
+        apiRequest("/QuotationReviews"),
+        apiRequest("/OfficerActivityLogs")
+    ]);
+
+    const supply = results[0].status === "fulfilled" &&
+        Array.isArray(results[0].value)
+        ? results[0].value : null;
+
+    const quotations = results[1].status === "fulfilled" &&
+        Array.isArray(results[1].value)
+        ? results[1].value : null;
+
+    const logs = results[2].status === "fulfilled" &&
+        Array.isArray(results[2].value)
+        ? results[2].value : null;
+
+    if (supply) {
+        supplyReviews = supply;
+        document.getElementById("totalSupplyReviews")
+            .textContent = supply.length;
+    }
+
+    if (quotations) {
+        quotationReviews = quotations;
+        document.getElementById("totalQuotationReviews")
+            .textContent = quotations.length;
+    }
+
+    if (logs) {
+        activityLogs = logs;
+        document.getElementById("totalActivityLogs")
+            .textContent = logs.length;
+    }
+
+    if (supply && quotations) {
+        const pending = [...supply, ...quotations]
+            .filter(item => item.status === "Pending").length;
+
+        document.getElementById("pendingReviews")
+            .textContent = pending;
+    }
+
+    if (results.some(r => r.status === "rejected")) {
+        showMessage(
+            "Some statistics are unavailable. " +
+            "The database may not be ready yet.",
+            "info"
+        );
+    }
+}
+
+// SUPPLY REQUEST REVIEWS
+async function loadSupplyReviews() {
+    const tbody = document.getElementById("supplyReviewTable");
+
+    tbody.innerHTML =
+        '<tr><td colspan="6">Loading reviews...</td></tr>';
+
+    try {
+        const data = await apiRequest("/SupplyRequestReviews");
+
+        if (!Array.isArray(data)) {
+            throw new Error("Unexpected API response format.");
+        }
+
+        supplyReviews = data;
+
+        if (data.length === 0) {
+            tbody.innerHTML =
+                '<tr><td colspan="6">No supply reviews found.</td></tr>';
+            return;
+        }
+
+        tbody.innerHTML = data.map(item => `
+            <tr>
+                <td>${escapeHtml(item.reviewId)}</td>
+                <td>${escapeHtml(item.supplyRequestId)}</td>
+                <td>${escapeHtml(item.officerId)}</td>
+                <td>${statusHtml(item.status)}</td>
+                <td>${escapeHtml(item.remarks)}</td>
+                <td>
+                    <div class="table-actions">
+                        <button class="btn btn-secondary btn-small"
+                            onclick="editSupplyReview(${Number(item.reviewId)})">
+                            Edit
+                        </button>
+                        <button class="btn btn-danger btn-small"
+                            onclick="deleteSupplyReview(${Number(item.reviewId)})">
+                            Delete
+                        </button>
+                    </div>
+                </td>
+            </tr>
+        `).join("");
+
+    } catch (error) {
+        tbody.innerHTML =
+            '<tr><td colspan="6">Unable to load reviews.</td></tr>';
+
+        showMessage(error.message, "error");
+    }
+}
+
+function editSupplyReview(id) {
+    const item = supplyReviews.find(x => x.reviewId === id);
+
+    if (!item) return;
+
+    document.getElementById("supplyReviewId").value = item.reviewId;
+    document.getElementById("supplyRequestId").value = item.supplyRequestId;
+    document.getElementById("supplyOfficerId").value = item.officerId;
+    document.getElementById("supplyStatus").value = item.status;
+    document.getElementById("supplyRemarks").value = item.remarks || "";
+
+    document.getElementById("supplyRequestId").disabled = true;
+    document.getElementById("supplyOfficerId").disabled = true;
+
+    window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+function resetSupplyForm() {
+    document.getElementById("supplyReviewForm").reset();
+    document.getElementById("supplyReviewId").value = "";
+    document.getElementById("supplyRequestId").disabled = false;
+    document.getElementById("supplyOfficerId").disabled = false;
+}
+
+document.getElementById("supplyReviewForm")
+    .addEventListener("submit", async event => {
+        event.preventDefault();
+
+        const id = document.getElementById("supplyReviewId").value;
+
+        const status =
+            document.getElementById("supplyStatus").value;
+
+        const remarks =
+            document.getElementById("supplyRemarks").value.trim();
+
+        const body = id
+            ? { status, remarks }
+            : {
+                supplyRequestId: Number(
+                    document.getElementById("supplyRequestId").value
+                ),
+                officerId: Number(
+                    document.getElementById("supplyOfficerId").value
+                ),
+                status,
+                remarks
+            };
+
+        try {
+            await apiRequest(
+                id
+                    ? `/SupplyRequestReviews/${id}`
+                    : "/SupplyRequestReviews",
+                {
+                    method: id ? "PUT" : "POST",
+                    body: JSON.stringify(body)
+                }
+            );
+
+            resetSupplyForm();
+            showMessage("Supply review saved successfully.", "success");
+            await loadSupplyReviews();
+
+        } catch (error) {
+            showMessage(error.message, "error");
+        }
+    });
+
+async function deleteSupplyReview(id) {
+    if (!confirm("Delete this supply review?")) return;
+
+    try {
+        await apiRequest(`/SupplyRequestReviews/${id}`, {
+            method: "DELETE"
+        });
+
+        showMessage("Supply review deleted.", "success");
+        await loadSupplyReviews();
+
+    } catch (error) {
+        showMessage(error.message, "error");
+    }
+}
+
+// QUOTATION REVIEWS
+async function loadQuotationReviews() {
+    const tbody = document.getElementById("quotationReviewTable");
+
+    tbody.innerHTML =
+        '<tr><td colspan="6">Loading quotations...</td></tr>';
+
+    try {
+        const data = await apiRequest("/QuotationReviews");
+
+        if (!Array.isArray(data)) {
+            throw new Error("Unexpected API response format.");
+        }
+
+        quotationReviews = data;
+
+        if (data.length === 0) {
+            tbody.innerHTML =
+                '<tr><td colspan="6">No quotation reviews found.</td></tr>';
+            return;
+        }
+
+        tbody.innerHTML = data.map(item => `
+            <tr>
+                <td>${escapeHtml(item.quotationReviewId)}</td>
+                <td>${escapeHtml(item.quotationId)}</td>
+                <td>${escapeHtml(item.officerId)}</td>
+                <td>${statusHtml(item.status)}</td>
+                <td>${escapeHtml(item.remarks)}</td>
+                <td>
+                    <div class="table-actions">
+                        <button class="btn btn-secondary btn-small"
+                            onclick="editQuotationReview(${Number(item.quotationReviewId)})">
+                            Edit
+                        </button>
+                        <button class="btn btn-danger btn-small"
+                            onclick="deleteQuotationReview(${Number(item.quotationReviewId)})">
+                            Delete
+                        </button>
+                    </div>
+                </td>
+            </tr>
+        `).join("");
+
+    } catch (error) {
+        tbody.innerHTML =
+            '<tr><td colspan="6">Unable to load quotations.</td></tr>';
+
+        showMessage(error.message, "error");
+    }
+}
+
+function editQuotationReview(id) {
+    const item = quotationReviews.find(
+        x => x.quotationReviewId === id
+    );
+
+    if (!item) return;
+
+    document.getElementById("quotationReviewId").value =
+        item.quotationReviewId;
+
+    document.getElementById("quotationId").value =
+        item.quotationId;
+
+    document.getElementById("quotationOfficerId").value =
+        item.officerId;
+
+    document.getElementById("quotationStatus").value =
+        item.status;
+
+    document.getElementById("quotationRemarks").value =
+        item.remarks || "";
+
+    document.getElementById("quotationId").disabled = true;
+    document.getElementById("quotationOfficerId").disabled = true;
+
+    window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+function resetQuotationForm() {
+    document.getElementById("quotationReviewForm").reset();
+    document.getElementById("quotationReviewId").value = "";
+    document.getElementById("quotationId").disabled = false;
+    document.getElementById("quotationOfficerId").disabled = false;
+}
+
+document.getElementById("quotationReviewForm")
+    .addEventListener("submit", async event => {
+        event.preventDefault();
+
+        const id =
+            document.getElementById("quotationReviewId").value;
+
+        const status =
+            document.getElementById("quotationStatus").value;
+
+        const remarks =
+            document.getElementById("quotationRemarks").value.trim();
+
+        const body = id
+            ? { status, remarks }
+            : {
+                quotationId: Number(
+                    document.getElementById("quotationId").value
+                ),
+                officerId: Number(
+                    document.getElementById("quotationOfficerId").value
+                ),
+                status,
+                remarks
+            };
+
+        try {
+            await apiRequest(
+                id
+                    ? `/QuotationReviews/${id}`
+                    : "/QuotationReviews",
+                {
+                    method: id ? "PUT" : "POST",
+                    body: JSON.stringify(body)
+                }
+            );
+
+            resetQuotationForm();
+            showMessage("Quotation review saved successfully.", "success");
+            await loadQuotationReviews();
+
+        } catch (error) {
+            showMessage(error.message, "error");
+        }
+    });
+
+async function deleteQuotationReview(id) {
+    if (!confirm("Delete this quotation review?")) return;
+
+    try {
+        await apiRequest(`/QuotationReviews/${id}`, {
+            method: "DELETE"
+        });
+
+        showMessage("Quotation review deleted.", "success");
+        await loadQuotationReviews();
+
+    } catch (error) {
+        showMessage(error.message, "error");
+    }
+}
+
+// OFFICER ACTIVITY LOGS
+async function loadActivityLogs() {
+    const tbody = document.getElementById("activityLogTable");
+
+    tbody.innerHTML =
+        '<tr><td colspan="5">Loading activity logs...</td></tr>';
+
+    try {
+        const data = await apiRequest("/OfficerActivityLogs");
+
+        if (!Array.isArray(data)) {
+            throw new Error("Unexpected API response format.");
+        }
+
+        activityLogs = data;
+
+        if (data.length === 0) {
+            tbody.innerHTML =
+                '<tr><td colspan="5">No activity logs found.</td></tr>';
+            return;
+        }
+
+        tbody.innerHTML = data.map(item => `
+            <tr>
+                <td>${escapeHtml(item.activityLogId)}</td>
+                <td>${escapeHtml(item.officerId)}</td>
+                <td>${escapeHtml(item.action)}</td>
+                <td>${escapeHtml(item.description)}</td>
+                <td>${escapeHtml(
+                    item.activityDate
+                        ? new Date(item.activityDate).toLocaleString()
+                        : ""
+                )}</td>
+            </tr>
+        `).join("");
+
+    } catch (error) {
+        tbody.innerHTML =
+            '<tr><td colspan="5">Unable to load logs.</td></tr>';
+
+        showMessage(error.message, "error");
+    }
+}
+
+document.getElementById("activityLogForm")
+    .addEventListener("submit", async event => {
+        event.preventDefault();
+
+        const body = {
+            officerId: Number(
+                document.getElementById("logOfficerId").value
+            ),
+            action:
+                document.getElementById("logAction").value.trim(),
+            description:
+                document.getElementById("logDescription").value.trim()
+        };
+
+        try {
+            await apiRequest("/OfficerActivityLogs", {
+                method: "POST",
+                body: JSON.stringify(body)
+            });
+
+            event.target.reset();
+            showMessage("Activity log added successfully.", "success");
+            await loadActivityLogs();
+
+        } catch (error) {
+            showMessage(error.message, "error");
+        }
+    });
+
+// OFFICER PROFILE
+async function loadOfficerProfile() {
+    const id =
+        document.getElementById("profileOfficerId").value;
+
+    if (!id) {
+        showMessage("Enter an Officer ID first.", "info");
+        return;
+    }
+
+    try {
+        const officer = await apiRequest(`/Officers/${id}`);
+
+        document.getElementById("profileFullName").value =
+            officer.fullName || "";
+
+        document.getElementById("profileEmail").value =
+            officer.email || "";
+
+        document.getElementById("profilePhone").value =
+            officer.phoneNumber || "";
+
+        document.getElementById("profileDepartment").value =
+            officer.department || "";
+
+        document.getElementById("profileIsActive").value =
+            String(officer.isActive);
+
+        showMessage("Officer profile loaded.", "success");
+
+    } catch (error) {
+        showMessage(error.message, "error");
+    }
+}
+
+document.getElementById("officerProfileForm")
+    .addEventListener("submit", async event => {
+        event.preventDefault();
+
+        const id =
+            document.getElementById("profileOfficerId").value;
+
+        const body = {
+            fullName:
+                document.getElementById("profileFullName").value.trim(),
+            email:
+                document.getElementById("profileEmail").value.trim(),
+            phoneNumber:
+                document.getElementById("profilePhone").value.trim(),
+            department:
+                document.getElementById("profileDepartment").value.trim()
+        };
+
+        if (id) {
+            body.isActive =
+                document.getElementById("profileIsActive").value === "true";
+        }
+
+        try {
+            const result = await apiRequest(
+                id ? `/Officers/${id}` : "/Officers",
+                {
+                    method: id ? "PUT" : "POST",
+                    body: JSON.stringify(body)
+                }
+            );
+
+            if (!id && result?.officerId) {
+                document.getElementById("profileOfficerId").value =
+                    result.officerId;
+            }
+
+            showMessage("Officer profile saved successfully.", "success");
+
+        } catch (error) {
+            showMessage(error.message, "error");
+        }
+    });
+    
+loadDashboardStats();
+</script>
+
+</body>
+</html>
