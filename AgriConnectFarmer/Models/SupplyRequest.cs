@@ -1,3 +1,4 @@
+
 using System;
 using System.ComponentModel.DataAnnotations;
 using System.ComponentModel.DataAnnotations.Schema;
@@ -27,6 +28,17 @@ namespace AgriConnectFarmer.Models
         public string Status { get; set; } = "Pending";
 
         public DateTime RequestedAt { get; set; } = DateTime.UtcNow;
+
+        // CONFIRMED SUPPLIER QUOTATION
+
+        [Range(1, int.MaxValue)]
+        public int? ConfirmedQuotationId { get; set; }
+
+        // QUOTATION CONFIRMATION DATE
+
+        public DateTime? ConfirmedAt { get; set; }
+
+        // FARMER RELATIONSHIP
 
         [ForeignKey(nameof(FarmerId))]
         public Farmer? Farmer { get; set; }
