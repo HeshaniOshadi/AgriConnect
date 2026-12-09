@@ -1,9 +1,10 @@
+
 using System;
 using System.ComponentModel.DataAnnotations;
 
 namespace AgriConnectFarmer.DTOs
 {
-    //-----------------------------------------------//
+    // FARMER DTOs
 
     public class CreateFarmerDto
     {
@@ -21,23 +22,20 @@ namespace AgriConnectFarmer.DTOs
         [MaxLength(200)]
         public string Address { get; set; } = string.Empty;
 
-         [Required]
-         [MinLength(8)]
+        [Required]
+        [MinLength(8)]
         public string Password { get; set; } = string.Empty;
-
     }
 
-
-        public class FarmerLoginDto
-{
+    public class FarmerLoginDto
+    {
         [Required]
         [EmailAddress]
         public string Email { get; set; } = string.Empty;
 
         [Required]
         public string Password { get; set; } = string.Empty;
-}
-
+    }
 
     public class UpdateFarmerDto
     {
@@ -71,7 +69,7 @@ namespace AgriConnectFarmer.DTOs
         public DateTime RegisteredAt { get; set; }
     }
 
-    // -----------------------------------------------------------------//
+    // CROP LISTING DTOs
 
     public class CreateCropListingDto
     {
@@ -100,7 +98,7 @@ namespace AgriConnectFarmer.DTOs
         [Required]
         public string CropName { get; set; } = string.Empty;
 
-        [Range(0.01, double.MaxValue)]
+        [Range(0, double.MaxValue)]
         public decimal Quantity { get; set; }
 
         [Range(0.01, double.MaxValue)]
@@ -131,8 +129,7 @@ namespace AgriConnectFarmer.DTOs
         public DateTime CreatedAt { get; set; }
     }
 
-    // -----------------------------------------------------------------//
-   
+    // SUPPLY REQUEST DTOs
 
     public class CreateSupplyRequestDto
     {
@@ -166,6 +163,19 @@ namespace AgriConnectFarmer.DTOs
         public string Description { get; set; } = string.Empty;
     }
 
+    // OFFICER APPROVAL DTO
+
+    public class UpdateSupplyRequestStatusDto
+    {
+        [Required]
+        [RegularExpression(
+            "^(Approved|Rejected)$",
+            ErrorMessage = "Status must be Approved or Rejected.")]
+        public string Status { get; set; } = string.Empty;
+    }
+
+    // SUPPLY REQUEST RESPONSE
+
     public class SupplyRequestResponseDto
     {
         public int SupplyRequestId { get; set; }
@@ -181,9 +191,63 @@ namespace AgriConnectFarmer.DTOs
         public string Status { get; set; } = "Pending";
 
         public DateTime RequestedAt { get; set; }
+
+        public int? ConfirmedQuotationId { get; set; }
+
+        public DateTime? ConfirmedAt { get; set; }
     }
 
-    //-----------------------------------------------------//
+    // FARMER QUOTATION CONFIRMATION DTO
+
+    public class ConfirmQuotationDto
+    {
+        [Required]
+        [Range(1, int.MaxValue)]
+        public int QuotationId { get; set; }
+    }
+
+    // SUPPLIER ORDER API RESPONSE DTO
+
+    public class SupplierOrderResponseDto
+    {
+        public int SupplierOrderId { get; set; }
+
+        public int SupplierId { get; set; }
+
+        public int QuotationId { get; set; }
+
+        public int? FarmerId { get; set; }
+
+        public int? SupplyRequestId { get; set; }
+
+        public string DeliveryStatus { get; set; } = string.Empty;
+
+        public DateTime OrderDate { get; set; }
+
+        public DateTime? DeliveredAt { get; set; }
+    }
+
+    // SUPPLY REQUEST SYNCHRONIZATION RESPONSE
+
+    public class SupplyRequestSynchronizationResponseDto
+    {
+        public int SupplyRequestId { get; set; }
+
+        public int SupplierOrderId { get; set; }
+
+        public int QuotationId { get; set; }
+
+        public string Status { get; set; } = string.Empty;
+
+        public string DeliveryStatus { get; set; } = string.Empty;
+
+        public DateTime? ConfirmedAt { get; set; }
+
+        public DateTime? DeliveredAt { get; set; }
+    }
+
+    // FARMER ORDER DTOs
+
     public class CreateFarmerOrderDto
     {
         [Required]
@@ -205,6 +269,15 @@ namespace AgriConnectFarmer.DTOs
         [Range(0.01, double.MaxValue)]
         public decimal Quantity { get; set; }
     }
+
+    public class UpdateFarmerOrderStatusDto
+{
+    [Required]
+    [RegularExpression(
+        "^(Confirmed|Completed|Cancelled)$",
+        ErrorMessage = "Status must be Confirmed, Completed or Cancelled.")]
+    public string Status { get; set; } = string.Empty;
+}
 
     public class FarmerOrderResponseDto
     {
