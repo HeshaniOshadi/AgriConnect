@@ -124,7 +124,7 @@ namespace AgriConnectFarmer.Controllers
             var farmer = await _farmerService
                 .UpdateFarmerAsync(id, dto);
 
-            if (farmer == null)
+            if (!farmer)
             {
                 return NotFound();
             }
